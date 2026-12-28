@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pocket Pals • Pet Club</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#392e43;background-color:#b8eadb;background-image:linear-gradient(90deg,#ffffff28 50%,transparent 50%),linear-gradient(#ffffff28 50%,transparent 50%);background-size:44px 44px;font:700 16px 'Trebuchet MS',system-ui,sans-serif}main,header{max-width:940px;width:94%;margin:24px auto}header,.row,form,.brand{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}button,input,dialog,main{color:inherit;border:2.5px solid #392e43;border-radius:18px;background:#fffdf3;font:inherit;padding:11px 18px}button{cursor:pointer;box-shadow:0 4px #392e43;touch-action:manipulation;transition:transform .14s}button:hover{transform:translateY(-3px)}button:active{transform:translateY(3px);box-shadow:none}button:focus-visible,input:focus{outline:4px solid #5883f9}main{padding:26px 36px 32px;border-radius:34px;text-align:center;box-shadow:0 7px #392e43;margin-bottom:35px}.brand,h1{font:1000 clamp(28px,4vw,43px)/1.1 system-ui;letter-spacing:-1.7px}.brand{font-size:30px;gap:7px}.brand svg{width:49px;transform:rotate(-12deg)}h1{margin:4px 0 8px}p{margin:8px 0 21px;color:#70627a}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:22px 0 30px}.tile{position:relative;background:var(--bg);padding:4px 5px 12px;font-size:18px;border-radius:22px;box-shadow:0 4px #392e43,inset 0 -6px #4526420d}.tile svg{width:100%;display:block}.tile[aria-pressed=true]{outline:4px solid #ffb737;outline-offset:1px}.tile[aria-pressed=true]:after{content:"✓";position:absolute;right:-6px;top:-7px;border:2px solid;border-radius:50%;background:#ffda54;width:28px;line-height:28px}.tile:hover svg,.tile[aria-pressed=true] svg{animation:bob 1.75s ease-in-out infinite}form{border-top:2px dashed #d6cbd0;padding-top:20px;text-align:left;align-items:end}label{flex:1;font-size:14px}input{width:100%;margin-top:5px;background:white;font-size:17px;border-radius:14px;min-width:0}.go{background:#ffcf50;font-size:19px;padding:10px 26px}.spark{color:#ffb024;font-size:.75em;vertical-align:middle}dialog{width:min(410px,94%);padding:22px;box-shadow:0 5px}dialog::backdrop{background:#392e4380}dialog button{margin:6px 0;width:100%}dialog svg{width:56px;vertical-align:middle}h2{margin:0 0 12px}.scene{position:relative;overflow:hidden;border:2px solid;border-radius:24px;background:linear-gradient(#94dbff,#e5faff 68%,#acd978 68%);margin:18px 0;padding:22px 0 10px}.scene:before,.scene:after{content:"☁";position:absolute;color:white;left:6%;top:3%;font-size:80px}.scene:after{left:auto;right:5%;top:20%;font-size:62px}.scene button{position:relative;z-index:1;background:none;border:0;padding:0;box-shadow:none;width:min(58%,280px);display:block;margin:auto}.scene svg{animation:bob 2.1s infinite ease-in-out;display:block}.flowers{position:absolute;bottom:9%;width:100%;display:flex;justify-content:space-around;font-size:36px}.bubble{position:relative;z-index:1;display:inline-block;background:white;padding:8px 18px;border:2px solid;border-radius:25px}.actions,.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.actions button{padding:10px 0;background:var(--bg)}.actions span{display:block;font-size:32px}.stats{margin-top:17px}progress{display:block;width:100%;height:18px;accent-color:var(--bar)}.match{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.match button{font-size:30px;background:#e9dcff}#warning{background:#ffde96;text-align:center}small{display:block;margin-top:16px}.level{background:#ffe492;padding:7px 13px;border-radius:20px;white-space:nowrap}strong{overflow-wrap:anywhere}
+@keyframes bob{50%{transform:translateY(-5px) rotate(2deg)}}@keyframes jump{50%{transform:translateY(-18px) rotate(-8deg) scale(1.06)}}
+@media(max-width:680px){main{padding:18px 12px 22px}header{margin:15px auto}.brand{font-size:23px}.brand svg{width:35px}header button{padding:9px 12px}.grid{grid-template-columns:repeat(3,1fr);gap:12px 9px;margin:15px 0 22px}.tile{font-size:14px;padding:0 2px 8px;border-radius:16px}.tile:last-child{grid-column:2}form{flex-wrap:wrap;padding-top:12px}label{min-width:40%}.go{width:100%}input{padding:9px}.stats,.actions{font-size:13px;gap:5px}p{font-size:14px;margin-bottom:12px}.flowers{font-size:23px}.row{gap:5px}.row button{padding:8px}h1{font-size:26px}.scene{margin:12px 0}.scene:before{font-size:45px}.scene:after{font-size:35px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div id="warning"></div><header><div class="brand"><svg viewBox="0 0 54 54" fill="#ff936f" stroke="#392e43" stroke-width="3"><path d="M8 38Q27 6 46 38Q51 54 27 47Q3 54 8 38Z"/><ellipse cx="8" cy="22" rx="6" ry="8"/><ellipse cx="21" cy="11" rx="6" ry="8"/><ellipse cx="36" cy="12" rx="6" ry="8"/><ellipse cx="47" cy="24" rx="5" ry="7"/></svg>Pocket Pals</div><button onclick="players()">Players ⇄</button></header>
+<main></main><dialog></dialog>
+<script>
+const main=document.querySelector('main'),box=document.querySelector('dialog'),ink='#392e43',cream='#fff6dc'
+const pets=[
+['Puppy','Biscuit','ffe3ad','ffbf72','ba6c45'],['Kitten','Mochi','ffcedb','ffa65d','cd653b'],['Bunny','Pip','e4d8ff','fff9f1','ffacbe'],['Dino','Sprout','c2efc2','77d79d','ffae55'],['Panda','Bao','cce9ff','fffef2','494156'],
+['Fox','Maple','ffdabf','ff8955','833f36'],['Penguin','Pebble','cbf0ee','648ac5','ffb034'],['Bear','Honey','ffedb2','cb885a','844f42'],['Axolotl','Boba','f8d6ec','ffaec9','ff648a'],['Dragon','Plum','dcdafe','b799f5','ffcf56']]
+function art(i,sleep=false,hat=0){
+let [,,bg,c,d]=pets[i];c='#'+c;d='#'+d
+const e=(x,y,a,b,f,w=0)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+f+'" stroke-width="'+w+'"/>',p=(a,f='none',w=3)=>'<path d="'+a+'" fill="'+f+'" stroke-width="'+w+'"/>',pair=a=>a+'<g transform="translate(160 0) scale(-1 1)">'+a+'</g>'
+let back=[
+e(38,54,17,24,d,3),
+p('M29 61Q21 1 37 15L67 37Z',c)+p('M35 43L34 25L52 38Z','#ff8395',0),
+e(58,36,13,32,c,3)+e(58,35,6,23,d),
+p('M47 39L54 14L72 32L86 9L99 32L118 19L121 52Z',d),
+e(40,38,19,19,d,3),p('M27 72L18 15Q21 8 65 39Z',c)+p('M32 51L26 25L51 42Z',d,0),'',
+e(39,40,18,19,c,3)+e(39,40,10,10,d),
+p('M40 52Q8 6 13 50Q-9 51 16 71Q3 101 44 82Z',d),
+p('M47 42Q28 23 45 8Q48 24 65 25Z',d)+p('M34 66L12 33L42 44Z',c)
+][i]
+let face=[p('M65 34Q82 19 94 36L100 76H60Z',cream,0),pair(p('M66 33l3 12',d,5))+p('M80 30v16',d,5),'',e(80,84,43,20,cream),pair(e(56,68,16,18,d)),p('M30 65Q55 59 80 83Q105 59 130 65Q130 105 80 106Q30 105 30 65',cream,0),pair(e(62,75,32,32,cream)),e(80,81,21,16,cream),'',p('M71 39L80 30L89 39L80 48Z',d,0)][i]
+return '<svg aria-hidden="true" viewBox="0 0 160 154" stroke="'+ink+'" stroke-linejoin="round" stroke-linecap="round">'+e(80,138,55,8,'#392e4320')+
+([3,5,9].includes(i)?p('M94 107Q123 122 141 91Q150 143 93 132Z',c):'')+
+e(80,109,37,31,c,3)+e(80,117,22,21,cream)+pair(e(50,130,14,11,i==6?d:c,3)+e(47,109,10,13,c,3))+
+(i==3?back:pair(back))+e(80,69,54,42,c,3)+face+
+(i===0?pair(p('M42 35Q30 13 12 56Q1 91 31 79Q40 71 42 35Z',d)) +e(80,82,23,16,cream):'')+
+pair(e(43,82,9,5,'#ff8f9c')+(sleep?p('M48 70q9 8 18 0'):e(57,68,7,9,i==4?'#201728':ink)+e(55,65,2.8,3,'white')))+
+(i==6?p('M69 79Q80 70 91 79L80 88Z',d):i==3||i==8||i==9?pair(e(75,77,1.8,2,ink))+p('M69 85q11 11 22 0'):e(80,77,6,4,ink)+p('M80 79v4q-6 8-12 0M80 83q6 8 12 0'))+
+(hat==1?p('M48 33Q20 5 27 42L48 35Q78 53 65 16Z','#ff638d')+e(47,32,7,7,'#ffda50',3):hat==2?p('M58 34L53 9L70 21L80 4L91 21L107 9L102 34Z','#ffcf50')+e(80,25,4,4,'#ff7784'):hat==3?e(81,29,39,7,'#8354bf',3)+p('M56 27L61 6H99L105 27Z','#9669db')+p('M60 21H101','none',5):'')+'</svg>'
+}
+const prefix='pocketPals.v1.'+location.pathname+'.',memory=new Map()
+let pet=null,choice=0,timer
+function warn(){document.querySelector('#warning').textContent='Storage is unavailable. Progress may disappear when you leave.'}
+function load(){try{for(let k of Object.keys(localStorage))if(k.startsWith(prefix)){let o=JSON.parse(localStorage.getItem(k));if(o&&pets[o.type]&&Array.isArray(o.stats))memory.set(k.slice(prefix.length),o)}}catch{warn()}}
+function save(){memory.set(pet.id,pet);try{localStorage.setItem(prefix+pet.id,JSON.stringify(pet))}catch{warn()}}
+const safe=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function adopt(){clearTimeout(timer);
+box.close();pet=null;choice=0
+main.innerHTML='<h1><span class="spark">✦</span> Pick your pal <span class="spark">✦</span></h1><p>Choose a little friend to care for!</p><div class="grid">'+pets.map(([name,,bg],i)=>'<button class="tile" style="--bg:#'+bg+'" aria-pressed="'+(i==0)+'" onclick="selectPet('+i+')">'+art(i)+name+'</button>').join('')+'</div><form><label>Your nickname<input id="nick" maxlength="16" autocomplete="off" placeholder="Player '+(memory.size+1)+'"></label><label>Pet name<input id="pal" maxlength="16" value="Biscuit" autocomplete="off"></label><button class="go">Adopt pal →</button></form>'
+document.querySelector('form').onsubmit=ev=>{
+ev.preventDefault();load()
+let user=document.querySelector('#nick').value.trim()||'Player '+(memory.size+1)
+if([...memory.values()].some(o=>o.user.toLowerCase()===user.toLowerCase()))return modal('<h2>Nickname taken</h2>Try another nickname or open Players.')
+pet={user,id:Date.now().toString(36)+Math.random().toString(36).slice(2),type:choice,name:document.querySelector('#pal').value.trim()||pets[choice][1],xp:0,stats:[65,70,80,75],hat:0,time:Date.now()}
+save();home('Hello, '+user+'!');scrollTo(0,0)
+}}
+function selectPet(i){
+let f=document.querySelector('#pal')
+if(f.value===pets[choice][1]||!f.value.trim())f.value=pets[i][1]
+choice=i;document.querySelectorAll('.tile').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+}
+function modal(html){clearTimeout(timer);box.innerHTML=html+'<button onclick="box.close()">Back</button>';box.showModal()}
+box.addEventListener("close",()=>{if(pet&&!box.open&&document.querySelector(".bubble")?.textContent.includes("💤"))home()})
+function players(){
+load();let list=[...memory.values()]
+modal('<h2>Who’s playing?</h2>'+list.map((a,i)=>'<button class="profile">'+art(a.type,false,a.hat)+' <strong>'+safe(a.user)+' · '+safe(a.name)+'</strong></button>').join('')+'<button class="go" onclick="adopt()">＋ New player</button><small>Profiles are shared on this browser. Use a nickname. Clearing site data removes saves.</small>')
+box.querySelectorAll('.profile').forEach((b,i)=>b.onclick=()=>{pet=list[i];box.close();home();scrollTo(0,0)})
+}
+function decay(){
+let steps=Math.floor((Date.now()-pet.time)/3600000)
+if(steps>0){pet.stats=pet.stats.map((v,i)=>Math.max(15,v-steps*[5,3,2,4][i]));pet.time+=steps*3600000;save()}}
+function home(msg='',sleep=false){
+decay()
+let low=pet.stats.indexOf(Math.min(...pet.stats))
+main.innerHTML='<div class="row"><strong>'+safe(pet.user)+' &amp; '+safe(pet.name)+'</strong><span class="level">★ Lv. '+(1+Math.floor(pet.xp/5))+'</span><button onclick="dress()">Dress up</button></div><div class="stats">'+['Food','Fun','Clean','Energy'].map((t,i)=>t+'<progress aria-label="'+t+'" style="--bar:'+['#f28748','#e96198','#459ada','#53b77d'][i]+'" max="100" value="'+pet.stats[i]+'"></progress>').map(s=>'<div>'+s+'</div>').join('')+'</div><div class="scene"><span role="status" class="bubble">'+safe(msg||(pet.stats[low]<40?['Snack time?','Let’s play!','Bubble bath?','Nap time?'][low]:'Tap me for a cuddle!'))+'</span><div class="flowers"><span>🌼🌷</span><span></span><span>🌷🌼</span></div><button aria-label="Cuddle" onclick="care(4)">'+art(pet.type,sleep,pet.hat)+'</button></div><div class="actions">'+['🍎 Feed','🎾 Play','🫧 Wash','🌙 Nap'].map((s,i)=>'<button style="--bg:'+['#ffdabd','#f7cbe4','#bce7ff','#dfd5ff'][i]+'" onclick="'+(i==1?'match()':'care('+i+')')+'"><span>'+s.split(' ')[0]+'</span>'+s.split(' ')[1]+'</button>').join('')+'</div><small>'+ (5-pet.xp%5)+' more stars to level up • '+pet.xp+' ★ earned</small>'
+}
+function care(i){
+decay();let gain=i==4?1:i==1?3:1
+let j=i==4?1:i
+pet.stats[j]=Math.min(100,pet.stats[j]+(i==4?8:35))
+if(i==1)pet.stats[3]=Math.max(15,pet.stats[3]-6)
+pet.xp+=gain;save();home(['Crunch! Yum! 🍎','All pairs found! 🎉','Squeaky clean! 🫧','Zzz… 💤','Big hugs! 💕'][i]+' +'+gain+' ★',i==3)
+if(i!=3)document.querySelector('.scene svg').animate([{transform:'translateY(-15px) rotate(6deg)'},{transform:'none'}],350)
+clearTimeout(timer);timer=setTimeout(()=>{if(pet&&!box.open)home()},1900)
+}
+function dress(){
+modal('<h2>Dress up</h2>'+['No hat','Bow','Crown','Top hat'].map((t,i)=>'<button '+(pet.xp<i*5?'disabled':'')+' onclick="wear('+i+')">'+art(pet.type,false,i)+t+(pet.xp<i*5?' 🔒 '+i*5+' ★':pet.hat===i?' ✓':'')+'</button>').join(''))
+}
+function wear(i){pet.hat=i;save();box.close();home('Looking good!')}
+function match(){
+let cards=['🍓','🍓','🌻','🌻','🦋','🦋'],first=null,busy=false,count=0
+for(let i=5;i>0;i--){let j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}
+modal('<h2>Find all 3 pairs!</h2><p>Flip two cards at a time.</p><div class="match">'+cards.map(()=>'<button>?</button>').join('')+'</div>')
+box.querySelectorAll('.match button').forEach((b,i)=>{b.setAttribute('aria-label','Card '+(i+1));b.onclick=()=>{
+if(busy||b.disabled)return
+b.disabled=true;b.textContent=cards[i];b.setAttribute('aria-label',cards[i]);b.style.background='#fff5c5'
+if(!first){first=b;return}
+let other=first;first=null
+if(other.textContent==b.textContent){other.style.background=b.style.background='#acedd4';if(++count==3){box.close();care(1)}}
+else{busy=true;setTimeout(()=>{for(let a of [other,b]){a.textContent='?';a.disabled=false;a.style.background='';a.setAttribute('aria-label','Hidden card')}busy=false},850)}
+}})
+}
+load();adopt();if(memory.size)players()
+setInterval(()=>{if(pet&&!box.open&&Date.now()-pet.time>=3600000)home()},60000)
+</script></html>
