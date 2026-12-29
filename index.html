@@ -6,6 +6,10 @@
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 dialog{text-align:center;max-height:94dvh}dialog.wide{width:min(680px,96%)}.rack,.hats,.seeds,.plots,.extras{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}.hats,.extras{grid-template-columns:repeat(4,minmax(0,1fr))}.rack svg{width:100%;display:block}.rack button,.seeds button,.plots button,.hats button,.extras button{font-size:14px;padding:6px 0;margin:3px 0;background:#ffedbe;border-radius:14px}.rack button:disabled,.seeds button:disabled,.hats button:disabled{background:#eeeaf2;cursor:default}.seeds button{font-size:12px}.seeds button:first-letter,.plots button:first-letter{font-size:24px}.seeds button[aria-pressed=true]{background:#ffd561;outline:3px solid coral}.plots{grid-template-columns:repeat(3,1fr);background:#abd982;padding:10px;border-radius:18px}.plots button{background:#ffdbab}.plots .ready,.extras button:first-child{background:#ace99b}.pager{display:flex;align-items:center;justify-content:space-between}.pager button{width:54px;padding:4px;font-size:24px}.extras button{background:#fff2cd;padding:10px 0}.scene{padding-bottom:0}.scene button{width:min(55%,230px)}.extras{margin-top:16px}small{margin-top:10px}
 @media(max-width:540px){dialog{padding:12px}.rack{grid-template-columns:repeat(3,1fr)}.rack svg{max-height:80px}.seeds,.extras{gap:4px}.seeds button{font-size:10px}.extras button,.hats button{font-size:12px}.rack button{font-size:12px}.wide h2{font-size:19px}}
+dialog.garden{width:min(510px,97%)}.garden b{display:block;color:#7c4210;margin:3px auto 0}.garden .plots button{height:112px;padding:2px;background:linear-gradient(#ceefff 55%,#ffdaa4 56%);font-size:14px;overflow:hidden}.garden .plots .ready{background:linear-gradient(#fff1a0 55%,#b8ed8c 56%)}.garden .plots button:first-letter{font-size:inherit}.tool,.time,.phase,.track,.plant{display:block;margin:auto}.tool{font-size:30px;margin-bottom:6px}.phase{font-size:11px}.track{width:78%;background:#fff6e8;height:6px;border-radius:6px;overflow:hidden;margin-top:3px}.track i{display:block;height:100%;background:#309155;transition:width .4s linear}.garden .plant{width:100%;height:55px;animation:grow .55s ease-out;transform-origin:50% 84%}.ready .plant{height:70px}.sway{transform-origin:50px 53px;animation:sway 2s ease-in-out alternate infinite}.garden small{margin-top:5px}
+@keyframes grow{from{transform:scale(.45)}70%{transform:scale(1.1)}}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@media(max-width:400px){.garden .plots{gap:5px;padding:6px}.garden .plots button{font-size:12px}.garden .seeds button{font-size:10px}.garden h2{margin:0 0 5px}.garden .seeds{margin:5px 0}.garden [role=status]{font-size:13px}}
 </style>
 <div id="warning"></div><header><div class="brand"><svg viewBox="0 0 54 54" fill="#ff936f" stroke="#392e43" stroke-width="3"><path d="M8 38Q27 6 46 38Q51 54 27 47Q3 54 8 38Z"/><ellipse cx="8" cy="22" rx="6" ry="8"/><ellipse cx="21" cy="11" rx="6" ry="8"/><ellipse cx="36" cy="12" rx="6" ry="8"/><ellipse cx="47" cy="24" rx="5" ry="7"/></svg>Pocket Pals</div><button onclick="players()">Players ⇄</button></header>
 <main></main><dialog></dialog>
@@ -125,32 +129,53 @@ return '<button '+(n>=count?'disabled':'onclick="wear(0,'+n+')"')+'>'+art(pet.ty
 box.classList.add('wide')
 }
 function wear(i,n=-1){pet.hat=i;pet.suit=n;save();box.close();home(n<0?'Looking good!':styles[Math.floor(n/10)]+' '+themes[n%10]+'!')}
-const crops=['🥕','🍓','🌽','🍉','🎃'],names=['Carrot','Berry','Corn','Melon','Pumpkin'],secs=[6,12,20,35,60]
+const crops=['🥕','🍓','🌽','🍉','🎃'],names=['Carrot','Berry','Corn','Melon','Pumpkin'],secs=[30,60,180,300,600],points=[3,5,9,14,22]
 let seed=0
-function farm(msg='Pick seeds, plant, then water!'){
+const duration=i=>secs[i]<60?secs[i]+'s':secs[i]/60+' min'
+const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
+function farm(msg='Choose a seed, plant it, then water it!'){
 pet.plots??=Array(6).fill(null);pet.basket??=Array(5).fill(0)
-modal('<h2>Sunny Farm</h2><div role="status">'+msg+'</div><div class="seeds">'+crops.map((c,i)=>'<button aria-pressed="'+(seed===i)+'" onclick="seed='+i+';farm()">'+c+'<br>'+names[i]+'<br>'+secs[i]+'s</button>').join('')+'</div><div class="plots">'+pet.plots.map((v,i)=>'<button onclick="plot('+i+')"></button>').join('')+'</div><small>Harvest for 2–6 ★. Tap a snack to feed your pal for 2 ★.</small><div class="seeds">'+crops.map((c,i)=>'<button '+(!pet.basket[i]?'disabled':'')+' onclick="snack('+i+')">'+c+'<br>× '+pet.basket[i]+'</button>').join('')+'</div>')
+modal('<h2>Sunny Farm</h2><div role="status">'+msg+'</div><div class="seeds">'+crops.map((c,i)=>'<button aria-pressed="'+(seed===i)+'" onclick="seed='+i+';farm()">'+c+'<br>'+names[i]+'<br>'+duration(i)+'<b>+'+points[i]+' ★</b></button>').join('')+'</div><div class="plots">'+pet.plots.map((v,i)=>'<button onclick="plot('+i+')"></button>').join('')+'</div><small>Harvest for 2–6 ★. Feed your pal for extra stars!</small><div class="seeds">'+crops.map((c,i)=>'<button '+(!pet.basket[i]?'disabled':'')+' onclick="snack('+i+')">'+c+'<br>× '+pet.basket[i]+'<b>+'+points[i]+' ★</b></button>').join('')+'</div>')
+box.classList.add('garden')
 tick()
 }
+function plantArt(stage,i){
+let scale=[0,.42,.7,.95,1][stage]
+return '<svg class="plant" viewBox="0 0 100 64" aria-hidden="true"><ellipse cx="50" cy="54" rx="38" ry="8" fill="#a75d37"/><ellipse cx="50" cy="51" rx="30" ry="6" fill="#cb8049"/>'+
+(stage===0?'<ellipse cx="50" cy="49" rx="8" ry="5" fill="#ffe195" stroke="#723d27" stroke-width="2"/>':
+'<g class="sway"><g transform="translate(50 53) scale('+scale+')" stroke="#23633a" stroke-width="2.5" stroke-linejoin="round"><path d="M0 0Q-3 -23 2 -35" fill="none" stroke-width="4"/><path d="M0 -16Q-26 -10 -31 -36Q-5 -36 0 -16" fill="#72c54a"/><path d="M0 -25Q3 -47 29 -43Q24 -20 0 -25" fill="#a9e45e"/>'+(stage>=2?'<path d="M0 -7Q8 -24 30 -17Q21 0 0 -7" fill="#59bf70"/>':'')+'</g></g>')+
+(stage>=3?'<text x="50" y="'+(stage===4?50:30)+'" text-anchor="middle" font-size="'+(stage===4?44:22)+'">'+crops[i]+'</text>':'')+'</svg>'
+}
 function tick(){
+let now=Date.now()
 box.querySelectorAll('.plots button').forEach((b,i)=>{
-let v=pet.plots[i],left=v?Math.ceil((v.end-Date.now())/1000):0
-let label=!v?'➕<br>Plant':!v.end?'💧<br>Water '+crops[v.i]:left>0?'🌱<br>'+crops[v.i]+' '+left+'s':crops[v.i]+'<br>Harvest'
-if(b.innerHTML!==label)b.innerHTML=label
-b.classList.toggle('ready',!!v&&!!v.end&&left<=0)
+let v=pet.plots[i],left=v?Math.max(0,v.end-now):0
+let ratio=v?.end?Math.max(0,1-left/(v.duration||[6,12,20,35,60][v.i]*1000)):0
+let stage=!v?-2:!v.end?-1:Math.floor(ratio*4)
+if(b.dataset.stage!=stage){
+b.dataset.stage=stage
+b.classList.toggle('ready',stage===4)
+b.innerHTML=stage<0?'<span class="tool">'+(v?'💧':'＋')+'</span>'+(v?'Water '+crops[v.i]:'Plant'):plantArt(stage,v.i)+(stage===4?'Harvest':'<span class="phase">'+['Seed','Sprout','Leaves','Growing'][stage]+'</span><span class="time"></span><span class="track"><i></i></span>')
+}
+if(stage>=0&&stage<4){
+let t=crops[v.i]+' '+clock(Math.ceil(left/1000)),el=b.querySelector('.time')
+if(el.textContent!==t)el.textContent=t
+b.querySelector('i').style.width=100*ratio+'%'
+}
+b.setAttribute('aria-label','Plot '+(i+1)+' '+(v?names[v.i]+' ':'')+b.innerText)
 })}
 setInterval(()=>{if(box.open&&box.querySelector('.plots'))tick()},400)
 function plot(j){
 let v=pet.plots[j],msg
 if(!v){pet.plots[j]={i:seed,end:0};msg='Now tap the water drop!'}
-else if(!v.end){v.end=Date.now()+secs[v.i]*1000;msg='Growing! You can go play.'}
-else if(v.end>Date.now())return
-else{pet.basket[v.i]++;pet.plots[j]=null;pet.xp+=v.i+2;msg='Picked '+crops[v.i]+'! +'+(v.i+2)+' ★ · Total '+pet.xp+' ★'}
+else if(!v.end){v.duration=secs[v.i]*1000;v.end=Date.now()+v.duration;msg='Growing! You can go play.'}
+else if(v.end>Date.now()){box.querySelector('[role=status]').textContent=names[v.i]+' · Feed for '+points[v.i]+' ★ when ripe!';return}
+else{pet.basket[v.i]++;pet.plots[j]=null;pet.xp+=v.i+2;msg='Picked '+crops[v.i]+'! +'+(v.i+2)+' ★ · Feed for +'+points[v.i]+' ★'}
 save();home();farm(msg)
 }
 function snack(i){
 if(!pet.basket[i])return
-decay();pet.basket[i]--;pet.stats[0]=Math.min(100,pet.stats[0]+40);pet.xp+=2;save();box.close();home('Yum! '+crops[i]+' from our farm! +2 ★')
+decay();pet.basket[i]--;pet.stats[0]=Math.min(100,pet.stats[0]+40);pet.xp+=points[i];save();box.close();home('Yum! '+crops[i]+' from our farm! +'+points[i]+' ★')
 }
 function trick(i){
 let moves=[['translateY(-45px)','translateY(0)'],['rotate(-18deg)','rotate(18deg)','rotate(0)'],['scaleX(-1)','scaleX(1)']]
