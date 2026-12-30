@@ -1,0 +1,646 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pocket Pals • Pet Club</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#392e43;background-color:#b8eadb;background-image:linear-gradient(90deg,#ffffff28 50%,transparent 50%),linear-gradient(#ffffff28 50%,transparent 50%);background-size:44px 44px;font:700 16px 'Trebuchet MS',system-ui,sans-serif}main,header{max-width:940px;width:94%;margin:24px auto}header,.row,form,.brand{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}button,input,dialog,main{color:inherit;border:2.5px solid #392e43;border-radius:18px;background:#fffdf3;font:inherit;padding:11px 18px}button{cursor:pointer;box-shadow:0 4px #392e43;touch-action:manipulation;transition:transform .14s}button:hover{transform:translateY(-3px)}button:active{transform:translateY(3px);box-shadow:none}button:focus-visible,input:focus{outline:4px solid #5883f9}main{padding:26px 36px 32px;border-radius:34px;text-align:center;box-shadow:0 7px #392e43;margin-bottom:35px}.brand,h1{font:1000 clamp(28px,4vw,43px)/1.1 system-ui;letter-spacing:-1.7px}.brand{font-size:30px;gap:7px}.brand svg{width:49px;transform:rotate(-12deg)}h1{margin:4px 0 8px}p{margin:8px 0 21px;color:#70627a}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:22px 0 30px}.tile{position:relative;background:var(--bg);padding:4px 5px 12px;font-size:18px;border-radius:22px;box-shadow:0 4px #392e43,inset 0 -6px #4526420d}.tile svg{width:100%;display:block}.tile[aria-pressed=true]{outline:4px solid #ffb737;outline-offset:1px}.tile[aria-pressed=true]:after{content:"✓";position:absolute;right:-6px;top:-7px;border:2px solid;border-radius:50%;background:#ffda54;width:28px;line-height:28px}.tile:hover svg,.tile[aria-pressed=true] svg{animation:bob 1.75s ease-in-out infinite}form{border-top:2px dashed #d6cbd0;padding-top:20px;text-align:left;align-items:end}label{flex:1;font-size:14px}input{width:100%;margin-top:5px;background:white;font-size:17px;border-radius:14px;min-width:0}.go{background:#ffcf50;font-size:19px;padding:10px 26px}.spark{color:#ffb024;font-size:.75em;vertical-align:middle}dialog{width:min(410px,94%);padding:22px;box-shadow:0 5px}dialog::backdrop{background:#392e4380}dialog button{margin:6px 0;width:100%}dialog svg{width:56px;vertical-align:middle}h2{margin:0 0 12px}.scene{position:relative;overflow:hidden;border:2px solid;border-radius:24px;background:linear-gradient(#94dbff,#e5faff 68%,#acd978 68%);margin:18px 0;padding:22px 0 10px}.scene:before,.scene:after{content:"☁";position:absolute;color:white;left:6%;top:3%;font-size:80px}.scene:after{left:auto;right:5%;top:20%;font-size:62px}.scene button{position:relative;z-index:1;background:none;border:0;padding:0;box-shadow:none;width:min(58%,280px);display:block;margin:auto}.scene svg{animation:bob 2.1s infinite ease-in-out;display:block}.flowers{position:absolute;bottom:9%;width:100%;display:flex;justify-content:space-around;font-size:36px}.bubble{position:relative;z-index:1;display:inline-block;background:white;padding:8px 18px;border:2px solid;border-radius:25px}.actions,.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.actions button{padding:10px 0;background:var(--bg)}.actions span{display:block;font-size:32px}.stats{margin-top:17px}progress{display:block;width:100%;height:18px;accent-color:var(--bar)}.match{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.match button{font-size:30px;background:#e9dcff}#warning{background:#ffde96;text-align:center}small{display:block;margin-top:16px}.level{background:#ffe492;padding:7px 13px;border-radius:20px;white-space:nowrap}strong{overflow-wrap:anywhere}
+@keyframes bob{50%{transform:translateY(-5px) rotate(2deg)}}@keyframes jump{50%{transform:translateY(-18px) rotate(-8deg) scale(1.06)}}
+@media(max-width:680px){main{padding:18px 12px 22px}header{margin:15px auto}.brand{font-size:23px}.brand svg{width:35px}header button{padding:9px 12px}.grid{grid-template-columns:repeat(3,1fr);gap:12px 9px;margin:15px 0 22px}.tile{font-size:14px;padding:0 2px 8px;border-radius:16px}.tile:last-child{grid-column:2}form{flex-wrap:wrap;padding-top:12px}label{min-width:40%}.go{width:100%}input{padding:9px}.stats,.actions{font-size:13px;gap:5px}p{font-size:14px;margin-bottom:12px}.flowers{font-size:23px}.row{gap:5px}.row button{padding:8px}h1{font-size:26px}.scene{margin:12px 0}.scene:before{font-size:45px}.scene:after{font-size:35px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+dialog{text-align:center;max-height:94dvh}dialog.wide{width:min(680px,96%)}.rack,.hats,.seeds,.plots,.extras{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}.hats,.extras{grid-template-columns:repeat(4,minmax(0,1fr))}.rack svg{width:100%;display:block}.rack button,.seeds button,.plots button,.hats button,.extras button{font-size:14px;padding:6px 0;margin:3px 0;background:#ffedbe;border-radius:14px}.rack button:disabled,.seeds button:disabled,.hats button:disabled{background:#eeeaf2;cursor:default}.seeds button{font-size:12px}.seeds button:first-letter,.plots button:first-letter{font-size:24px}.seeds button[aria-pressed=true]{background:#ffd561;outline:3px solid coral}.plots{grid-template-columns:repeat(3,1fr);background:#abd982;padding:10px;border-radius:18px}.plots button{background:#ffdbab}.plots .ready,.extras button:first-child{background:#ace99b}.pager{display:flex;align-items:center;justify-content:space-between}.pager button{width:54px;padding:4px;font-size:24px}.extras button{background:#fff2cd;padding:10px 0}.scene{padding-bottom:0}.scene button{width:min(55%,230px)}.extras{margin-top:16px}small{margin-top:10px}
+@media(max-width:540px){dialog{padding:12px}.rack{grid-template-columns:repeat(3,1fr)}.rack svg{max-height:80px}.seeds,.extras{gap:4px}.seeds button{font-size:10px}.extras button,.hats button{font-size:12px}.rack button{font-size:12px}.wide h2{font-size:19px}}
+dialog.garden{width:min(510px,97%)}.garden b{display:block;color:#7c4210;margin:3px auto 0}.garden .plots button{height:112px;padding:2px;background:linear-gradient(#ceefff 55%,#ffdaa4 56%);font-size:14px;overflow:hidden}.garden .plots .ready{background:linear-gradient(#fff1a0 55%,#b8ed8c 56%)}.garden .plots button:first-letter{font-size:inherit}.tool,.time,.phase,.track,.plant{display:block;margin:auto}.tool{font-size:30px;margin-bottom:6px}.phase{font-size:11px}.track{width:78%;background:#fff6e8;height:6px;border-radius:6px;overflow:hidden;margin-top:3px}.track i{display:block;height:100%;background:#309155;transition:width .4s linear}.garden .plant{width:100%;height:55px;animation:grow .55s ease-out;transform-origin:50% 84%}.ready .plant{height:70px}.sway{transform-origin:50px 53px;animation:sway 2s ease-in-out alternate infinite}.garden small{margin-top:5px}
+@keyframes grow{from{transform:scale(.45)}70%{transform:scale(1.1)}}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@media(max-width:400px){.garden .plots{gap:5px;padding:6px}.garden .plots button{font-size:12px}.garden .seeds button{font-size:10px}.garden h2{margin:0 0 5px}.garden .seeds{margin:5px 0}.garden [role=status]{font-size:13px}}
+.progression{width:100%;display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:14px;padding:6px 12px;margin-top:12px;border:0;background:#f3eafc;box-shadow:none}.progression progress{accent-color:#9957cc;height:14px;min-width:0}.journey{display:flex;gap:4px;margin:16px 0}.journey div{width:33%;padding:10px 0;font-size:14px;border-radius:16px;background:#f1eaf9}.journey .now{background:#ffdf83;outline:2px solid}.journey svg{width:100%;display:block}
+dialog.closet{width:min(890px,97%)}.studio{display:grid;grid-template-columns:36% 1fr;gap:16px;align-items:center}.studio section{min-width:0}#mirror{background:radial-gradient(ellipse 45% 9% at 50% 88%,#fc9aaa 90%,#dc6d98 92%,transparent 95%),linear-gradient(115deg,#fff7 25%,transparent 25% 30%,#fff6 30% 36%,transparent 36%),linear-gradient(#bde9fe,#fbe4ff 74%,#ffcf99 74%);border:6px double;border-radius:50% 50% 16px 16px;padding:12% 4% 4%;margin-bottom:8px}#mirror svg{width:100%;animation:bob 2s infinite}.studio .rack button{font-size:12px;background:#eee6ff}.studio .rack button[aria-pressed=true]{background:#ffd15f}.studio .go:disabled{background:#ede4f6;font-size:14px}.studio .pager button{padding:3px}.studio .hats button{font-size:12px}
+dialog.garden{width:min(610px,98%);padding:12px}.garden .plots{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:7px;background:#8ec874}.garden .plots button{position:relative;height:clamp(68px,10vh,94px);font-size:12px;overflow:visible;border-radius:12px;margin:2px 0;box-shadow:0 2px;background:linear-gradient(#ffe3b8,#e5ad77);border:2px solid}.garden .plots button[data-stage="-2"]{background:radial-gradient(ellipse at 50% 40%,#c78a5a 24%,#edb982 26%)}.garden .plots .ready{background:#fff29d}.garden .plant{height:46%}.garden .ready .plant{height:66%}.garden .tool{font-size:23px;margin:0}.garden .seeds,.garden .plots{margin:5px 0}.garden .seeds button{padding:2px 0}.garden .seeds b{margin:0}.garden h2{margin:0;font-size:22px}.garden small{font-size:12px}.garden .plots button:has(.actor){z-index:9;pointer-events:none}.actor{position:absolute;left:0;bottom:0;width:100%;height:100%;pointer-events:none;background:#ffefc9ed;border-radius:10px;animation:vanish 1.55s both}.garden .actor>svg{position:absolute;width:85%;left:-6%;bottom:16%;animation:bend 1.35s both;transform-origin:50% 100%}.actor em,.actor b{position:absolute;font-style:normal;right:0;bottom:4%;font-size:clamp(16px,4vw,30px)}.actor.water em{bottom:31%;width:44%;animation:pour 1.3s both}.actor.water svg{width:100%}.actor.water b{font-size:14px;animation:drip .6s .34s both}.actor.water b:last-child{animation-delay:.62s;right:10%}.actor.pick b{animation:lift 1.3s both}.actor.sow b{background:#925325;width:13%;height:11%;border-radius:50%;animation:drop 1.3s both}.actor.sow em{bottom:26%;right:7%}
+@keyframes vanish{0%,100%{opacity:0}12%,87%{opacity:1}}@keyframes bend{0%{transform:translateX(-28%)}38%,60%{transform:rotate(19deg) translateY(6%)}90%{transform:rotate(-5deg)}}@keyframes pour{35%,75%{transform:rotate(38deg)}}@keyframes drip{from{bottom:36%;opacity:0}35%{opacity:1}to{bottom:0;opacity:0}}@keyframes drop{0%,40%{right:26%;bottom:43%;opacity:0}50%{opacity:1}80%,100%{right:35%;bottom:4%}}@keyframes lift{0%,25%{right:38%;bottom:0}60%{right:8%;bottom:53%}95%,100%{bottom:10%;opacity:0}}
+@media(max-width:620px){.studio{display:block}.studio section:first-child{display:grid;grid-template-columns:42% 1fr;align-items:center;column-gap:12px;position:sticky;top:-12px;background:#fffdf3;z-index:3;padding:4px 0}#mirror{grid-row:span 2;padding:6px;margin:0}#mirror svg{max-height:100px}.studio .rack{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.studio .rack button{font-size:10px;border-radius:10px}.studio .rack svg{height:52px}.studio .go{font-size:15px;padding:8px 0}.garden .plots{gap:3px;padding:4px}.garden .plots button{font-size:10px;height:70px}.garden .phase{font-size:9px}.garden .track{margin-top:1px;height:4px}.garden .plots button .plant{height:30px}.garden .seeds button:first-letter{font-size:18px}.garden .seeds{gap:4px}.garden [role=status]{font-size:12px}.progression{font-size:12px}.closet{padding:10px}}
+.tabs,.evo{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.tabs button,.closet .pager button:nth-child(2){font-size:13px;padding:8px 0;margin:2px 0;width:100%}.tabs [aria-pressed=true]{background:#ffdb6b}.closet .pager{gap:10px}.closet .rack button{overflow-wrap:anywhere}.evo{grid-template-columns:repeat(5,1fr);margin-bottom:12px}.evo div{background:#e2eefa;border-radius:14px;padding:7px 0;font-size:13px}.evo svg{display:block;width:100%}.evo .now{background:#ffe48b;outline:2px solid}
+.room,.field,.disco{height:235px;position:relative;border-radius:20px;overflow:hidden;border:2px solid;margin:10px 0;background:linear-gradient(#a8ddff 65%,#b7df81 65%)}.field{height:155px}.field svg{position:absolute;width:95px;left:2%;bottom:5%}.field span{position:absolute;left:30%;bottom:12%;font-size:30px}.field.win svg{animation:run 1.8s both}.field.win span{animation:catchBall 1.8s both}.field.miss span{animation:miss 1s both}@keyframes run{55%{left:60%}95%{left:2%}}@keyframes catchBall{30%{left:60%;bottom:70%}55%{left:85%;bottom:12%}100%{left:26%;bottom:22%}}@keyframes miss{to{left:110%;bottom:60%}}
+#meter{position:relative;height:32px;border-radius:15px;border:2px solid;margin:25px 8px 12px;background:linear-gradient(90deg,#fa807c 15%,#ffcf5b 15% 35%,#62d78b 35% 65%,#ffcf5b 65% 85%,#fa807c 85%);font-size:21px}#meter i{position:absolute;top:-25px;transform:translateX(-50%);font-style:normal}
+.bath{background:linear-gradient(#fff5 2px,transparent 2px),linear-gradient(90deg,#fff5 2px,transparent 2px),#9fdfed;background-size:35px 35px}.room svg,.disco svg{width:100%;display:block}.awake,.doze{position:absolute;width:160px;bottom:35px;left:calc(50% - 80px)}.tub,.quilt{position:absolute;bottom:12px;height:78px;left:7%;width:86%;background:#faffff;border-radius:12px 12px 65px 65px;border:3px solid;font-size:25px;box-shadow:inset 0 13px #97dcff,0 5px #457b9d}.tub:before{content:'';display:block;border:3px solid;border-radius:16px;background:white;height:14px;margin:-6px -10px 2px}.foam{position:absolute;top:8%;font-size:28px;z-index:2;animation:bob 2s infinite;width:100%}
+.bed{background:linear-gradient(#efe0ff 75%,#c89378 75%)}.bed:after{content:'';position:absolute;inset:0;background:#13154566;animation:dark 1.6s both}.light{position:absolute;right:8%;font-size:32px;animation:off 1.6s both;filter:grayscale(1)}.light:after{content:'';display:block;height:65px;width:3px;background:#493f60;margin:auto;border-bottom:10px solid #ff8355;animation:pull 1.65s both}.paw{position:absolute;right:14%;top:43%;height:24px;width:27%;background:#ffc582;border:3px solid;border-radius:25px;animation:reach 1.65s both;transform-origin:left}.pillow{position:absolute;top:38%;left:8%;width:84%;height:45%;border-radius:40px;background:white;border:2px solid}.bed .awake{animation:off 1.6s both}.doze{animation:dark 1.6s both;bottom:12px}.quilt{background:repeating-linear-gradient(45deg,#ae95ff 0 20px,#c7bafa 20px 40px);color:white;border-color:#392e43;box-shadow:0 10px #674552;border-radius:18px;padding-top:10px}.zzz{position:absolute;top:15px;left:28px;color:white;z-index:3;font-size:28px;animation:dark 1.9s both,bob 2s infinite}.disco{background:radial-gradient(ellipse at bottom,#ffe992,#f594de 50%,#7360c6);height:168px;display:grid;place-items:center}.disco svg{width:128px}button:disabled{cursor:default;color:#746c79}
+@keyframes dark{0%,65%{opacity:0}100%{opacity:1}}@keyframes off{0%,65%{opacity:1;filter:none}100%{opacity:0}}@keyframes pull{55%{height:86px}}@keyframes reach{0%,100%{transform:scaleX(.2);opacity:0}32%{transform:rotate(-12deg);opacity:1}57%{transform:rotate(9deg);opacity:1}}
+@media(max-width:540px){.evo{grid-template-columns:repeat(3,1fr)}.evo svg{height:75px}.tabs button{font-size:12px}.studio .rack button{font-size:9px}.studio .rack svg{height:47px}.closet .pager button:nth-child(2){font-size:12px}}
+.bed .paw{background:var(--fur);right:12%;top:42%}.bed .light{right:6%}.room .doze{bottom:22px}.room .quilt{height:70px}.closet .pager button:disabled{opacity:.4}.garden .actor svg:first-child{max-height:100%}
+.extras{grid-template-columns:repeat(3,1fr)}.extras button:last-child{background:#d9d3ff}.match{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.match button{padding:12px 0;font-size:24px;border-radius:13px}.match button:disabled{opacity:1}.scene #hug{position:relative;z-index:2;background:#fffbe9;border-radius:12px;display:inline-block;font-size:12px;padding:4px 10px;margin-bottom:6px}.hideout,.danceList,.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hideout{grid-template-columns:repeat(3,minmax(0,1fr))}.hideout button{position:relative;height:118px;padding:0;background:linear-gradient(#bce6ff 60%,#a7dd91 60%);overflow:hidden}.hideout b{position:absolute;inset:45% 0 0;display:block;background:#87cb79;border-radius:50% 50% 0 0;font-size:46px;line-height:1.24}.hideout span{display:block;position:absolute;top:10px;left:8%;width:84%}.hideout svg{width:100%}.hideout .found span{z-index:1;animation:bob .7s infinite}.hideout button:disabled{opacity:.4}.course{height:218px;position:relative;overflow:hidden;background:linear-gradient(#a6e2ff,#f2fcff 70%,#b7e281 70% 90%,#cc9359 90%);border:2px solid;border-radius:18px;margin:14px 0}.course svg{position:absolute;width:20%;left:8%;bottom:19px;z-index:2}.barrier{position:absolute;width:6%;left:100%;bottom:20px;height:27px;background:repeating-linear-gradient(45deg,#ff7353 0 6px,#fff 6px 12px);border:2px solid;border-radius:4px}.zone{position:absolute;left:25%;width:14%;height:82px;bottom:20px;background:#51db7ec4;border:2px dashed #21804b;font-size:23px;border-radius:10px 10px 0 0}.danceList button,.choices button{font-size:14px;padding:8px 2px;min-height:50px;margin:4px 0}.danceList button:disabled{background:#eee9f1}.choices button{font-size:18px;overflow-wrap:anywhere}.question{font-size:52px;background:#fff1bd;border-radius:22px;margin:12px 0;padding:16px}.garden .rain{font-size:14px;background:#aadeff;margin:6px 0;padding:5px 0}.garden .plots{position:relative}.rainfall{position:absolute;inset:0;pointer-events:none;z-index:15;overflow:hidden}.rainfall i{position:absolute;top:-8%;background:#258ffa;border-radius:100%;width:5px;height:6%;animation:shower .55s linear 2}@keyframes shower{to{top:105%;transform:translateX(-12px)}}[hidden]{display:none!important}
+.farmtools{display:grid;grid-template-columns:1fr 1fr;gap:7px}.garden #collect{background:#ffdb61}.garden #collect:disabled{background:#eee7d0}.garden .plots[data-busy]{overflow:hidden}.combine{position:absolute;z-index:20;width:26%;pointer-events:none;left:-50%}.combine>svg{display:block;width:100%;margin-top:-25%;position:relative}.combine .driver svg{width:64%;display:block;margin-left:12%}.picked{display:inline-block;animation:pickup .55s forwards;font-size:26px}@keyframes pickup{to{transform:translateY(-45px) scale(.4);opacity:0}}
+.question{font-size:clamp(38px,11vw,54px);line-height:1.3;overflow-wrap:anywhere}.choices button{font-size:16px;padding:6px;overflow-wrap:anywhere}.choices[lang=zh-Hans] button{font-size:21px}.abacus{border-radius:18px;background:#e5f6ee;padding:10px;margin-bottom:8px}.tokens{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;justify-content:center}.tokens button,.tokens .gone{font-size:25px;line-height:1;position:relative;padding:0;border:1px solid #bad8cb;border-radius:12px;margin:0;height:41px;display:grid;place-items:center;background:white;box-shadow:none}.tokens .gone{filter:grayscale(.9)}.tokens .gone:after{content:"";height:3px;background:#b72038;transform:rotate(-45deg);width:90%;position:absolute}.tokens button[aria-pressed=true]{background:#ffecaa}.tokens button[aria-pressed=true]:after{content:attr(data-n);position:absolute;right:-2px;top:-3px;font-size:12px;line-height:18px;border-radius:15px;min-width:18px;background:#392e43;color:white}.abacus>b{display:block;font-size:22px}#tally{font-size:14px;padding-top:10px;cursor:pointer}dialog:has(.abacus) .question{font-size:28px;padding:5px;margin:6px 0}dialog:has(.abacus) p{margin:4px}.garden .farmtools button{font-size:13px}
+dialog.closet{width:min(960px,97%)}.closet .rack svg{height:78px;padding:4px}.closet .rack button{background:#f8f4ff;font-size:12px}.rack button span{display:inline-block}.closet .tabs button{font-size:13px}.closet .rack button[aria-pressed=true]{background:#ffd969}.closet .rack button:hover{background:#fff0bd}#mirror svg{animation:none}.closet #look{font-size:15px}
+@media(max-width:650px){.closet .studio .rack{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.closet .studio .rack button{font-size:12px}.closet .studio .rack svg{height:65px}.closet .tabs button{font-size:11px}.closet .studio section:first-child{top:-12px}.closet #mirror svg{max-height:132px}.closet .pager button{margin:4px 0}}
+</style>
+<div id="warning"></div><header><div class="brand"><svg viewBox="0 0 54 54" fill="#ff936f" stroke="#392e43" stroke-width="3"><path d="M8 38Q27 6 46 38Q51 54 27 47Q3 54 8 38Z"/><ellipse cx="8" cy="22" rx="6" ry="8"/><ellipse cx="21" cy="11" rx="6" ry="8"/><ellipse cx="36" cy="12" rx="6" ry="8"/><ellipse cx="47" cy="24" rx="5" ry="7"/></svg>Pocket Pals</div><button onclick="players()">Players ⇄</button></header>
+<main></main><dialog></dialog>
+<script>
+const main=document.querySelector('main'),box=document.querySelector('dialog'),ink='#392e43',cream='#fff6dc'
+const pets=[
+['Puppy','Biscuit','ffe3ad','ffbf72','ba6c45'],['Kitten','Mochi','ffcedb','ffa65d','cd653b'],['Bunny','Pip','e4d8ff','fff9f1','ffacbe'],['Dino','Sprout','c2efc2','77d79d','ffae55'],['Panda','Bao','cce9ff','fffef2','494156'],
+['Fox','Maple','ffdabf','ff8955','833f36'],['Penguin','Pebble','cbf0ee','648ac5','ffb034'],['Bear','Honey','ffedb2','cb885a','844f42'],['Axolotl','Boba','f8d6ec','ffaec9','ff648a'],['Dragon','Plum','dcdafe','b799f5','ffcf56']]
+function art(i,sleep=false,hat=0,suit=-1,tier=0,gear=null){
+let stage=tier*.21, dressed=gear?.some(n=>n>=0),lift=gear?.[0]>=0?18:gear?.[1]>=0?9:0,margin=lift+(gear?.[3]>=0?26:0)
+let g=(x,y,w,h)=>'<g transform="translate('+x+' '+y+') scale('+w+' '+h+') translate(-'+x+' -'+y+')">'
+let body=g(80,140,1+stage*.09,1+stage*.29),head=g(80,109,1-stage*.055,1-stage*.045).replace('translate(80 109)','translate(80 '+(109-stage*9-lift)+')')
+let parts=['','','']
+
+let [,,bg,c,d]=pets[i];c='#'+c;d='#'+d
+const e=(x,y,a,b,f,w=0)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+f+'" stroke-width="'+w+'"/>',p=(a,f='none',w=3)=>'<path d="'+a+'" fill="'+f+'" stroke-width="'+w+'"/>',pair=a=>a+'<g transform="translate(160 0) scale(-1 1)">'+a+'</g>'
+let back=[
+e(38,54,17,24,d,3),
+p('M29 61Q21 1 37 15L67 37Z',c)+p('M35 43L34 25L52 38Z','#ff8395',0),
+e(58,36,13,32,c,3)+e(58,35,6,23,d),
+p('M47 39L54 14L72 32L86 9L99 32L118 19L121 52Z',d),
+e(40,38,19,19,d,3),p('M27 72L18 15Q21 8 65 39Z',c)+p('M32 51L26 25L51 42Z',d,0),'',
+e(39,40,18,19,c,3)+e(39,40,10,10,d),
+p('M40 52Q8 6 13 50Q-9 51 16 71Q3 101 44 82Z',d),
+p('M47 42Q28 23 45 8Q48 24 65 25Z',d)+p('M34 66L12 33L42 44Z',c)
+][i]
+let face=[p('M65 34Q82 19 94 36L100 76H60Z',cream,0),pair(p('M66 33l3 12',d,5))+p('M80 30v16',d,5),'',e(80,84,43,20,cream),pair(e(56,68,16,18,d)),p('M30 65Q55 59 80 83Q105 59 130 65Q130 105 80 106Q30 105 30 65',cream,0),pair(e(62,75,32,32,cream)),e(80,81,21,16,cream),'',p('M71 39L80 30L89 39L80 48Z',d,0)][i]
+if(gear)parts=pieces(gear,p,e,pair,sleep)
+return '<svg aria-hidden="true" viewBox="'+(gear?.[5]>=0?'-4 ':'0 ')+(-stage*10-margin)+(gear?.[5]>=0?' 182 ':' 160 ')+(154+stage*10+margin)+'" stroke="'+ink+'" stroke-linejoin="round" stroke-linecap="round">'+e(80,138,55,8,'#392e4320')+aura(tier,p,e,pair)+
+body+([3,5,9].includes(i)?p('M94 107Q123 122 141 91Q150 143 93 132Z',c):'')+
+e(80,109,37,31,c,3)+e(80,117,22,21,cream)+pair(e(50,130,14,11,i==6?d:c,3)+e(47,109,10,13,c,3))+
+parts[0]+(stage&&suit<0&&!(gear?.[1]>=0)?p('M51 105Q80 115 109 105L105 115Q80 125 55 115Z',colors[tier],2)+e(80,119,6,6,'#ffda56',2):'')+'</g>'+head+(i==3?back:pair(back))+e(80,69,54,42,c,3)+face+
+(i===0?pair(p('M42 35Q30 13 12 56Q1 91 31 79Q40 71 42 35Z',d)) +e(80,82,23,16,cream):'')+
+pair(e(43,82,9,5,'#ff8f9c')+(sleep?p('M48 70q9 8 18 0'):e(57,68,7,9,i==4?'#201728':ink)+e(55,65,2.8,3,'white')))+
+(i==6?p('M69 79Q80 70 91 79L80 88Z',d):i==3||i==8||i==9?pair(e(75,77,1.8,2,ink))+p('M69 85q11 11 22 0'):e(80,77,6,4,ink)+p('M80 79v4q-6 8-12 0M80 83q6 8 12 0'))+
+parts[1]+(hat==1?p('M48 33Q20 5 27 42L48 35Q78 53 65 16Z','#ff638d')+e(47,32,7,7,'#ffda50',3):hat==2?p('M58 34L53 9L70 21L80 4L91 21L107 9L102 34Z','#ffcf50')+e(80,25,4,4,'#ff7784'):hat==3?e(81,29,39,7,'#8354bf',3)+p('M56 27L61 6H99L105 27Z','#9669db')+p('M60 21H101','none',5):'')+'</g>'+(parts[2]?p('M111 111Q125 122 139 111L142 120Q123 137 110 123Z',c,2)+parts[2]+e(137,117,8,7,c,2):'')+'</svg>'
+}
+const prefix='pocketPals.v1.'+location.pathname+'.',memory=new Map()
+let pet=null,choice=0,timer
+function warn(){document.querySelector('#warning').textContent='Storage is unavailable. Progress may disappear when you leave.'}
+function load(){try{for(let k of Object.keys(localStorage))if(k.startsWith(prefix)){let o=JSON.parse(localStorage.getItem(k));if(o&&pets[o.type]&&Array.isArray(o.stats))memory.set(k.slice(prefix.length),o)}}catch{warn()}}
+function save(){memory.set(pet.id,pet);try{localStorage.setItem(prefix+pet.id,JSON.stringify(pet))}catch{warn()}}
+const safe=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function adopt(){clearTimeout(timer);
+box.close();pet=null;choice=0
+main.innerHTML='<h1><span class="spark">✦</span> Pick your pal <span class="spark">✦</span></h1><p>Choose a little friend to care for!</p><div class="grid">'+pets.map(([name,,bg],i)=>'<button class="tile" style="--bg:#'+bg+'" aria-pressed="'+(i==0)+'" onclick="selectPet('+i+')">'+art(i)+name+'</button>').join('')+'</div><form><label>Your nickname<input id="nick" maxlength="16" autocomplete="off" placeholder="Player '+(memory.size+1)+'"></label><label>Pet name<input id="pal" maxlength="16" value="Biscuit" autocomplete="off"></label><button class="go">Adopt pal →</button></form>'
+document.querySelector('form').onsubmit=ev=>{
+ev.preventDefault();load()
+let user=document.querySelector('#nick').value.trim()||'Player '+(memory.size+1)
+if([...memory.values()].some(o=>o.user.toLowerCase()===user.toLowerCase()))return modal('<h2>Nickname taken</h2>Try another nickname or open Players.')
+pet={user,id:Date.now().toString(36)+Math.random().toString(36).slice(2),type:choice,name:document.querySelector('#pal').value.trim()||pets[choice][1],xp:0,stats:[65,70,80,75],hat:0,time:Date.now()}
+save();home('Hello, '+user+'!');scrollTo(0,0)
+}}
+function selectPet(i){
+let f=document.querySelector('#pal')
+if(f.value===pets[choice][1]||!f.value.trim())f.value=pets[i][1]
+choice=i;document.querySelectorAll('.tile').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+}
+function modal(html){box.classList.remove("wide","garden","closet");clearTimeout(timer);box.innerHTML=html+'<button onclick="box.close()">Back</button>';box.showModal();box.scrollTop=0}
+box.addEventListener("close",()=>{if(pet&&!box.open&&document.querySelector(".bubble")?.textContent.includes("💤"))home()})
+function players(){
+load();let list=[...memory.values()]
+modal('<h2>Who’s playing?</h2>'+list.map((a,i)=>'<button class="profile">'+pal(a)+' <strong>'+safe(a.user)+' · '+safe(a.name)+'</strong></button>').join('')+'<button class="go" onclick="adopt()">＋ New player</button><small>Profiles are shared on this browser. Use a nickname. Clearing site data removes saves.</small>')
+box.querySelectorAll('.profile').forEach((b,i)=>b.onclick=()=>{pet=list[i];box.close();home();scrollTo(0,0)})
+}
+function decay(){
+let steps=Math.floor((Date.now()-pet.time)/3600000)
+if(steps>0){pet.stats=pet.stats.map((v,i)=>Math.max(15,v-steps*[5,3,2,4][i]));pet.time+=steps*3600000;save()}}
+function home(msg='',sleep=false){
+let current=rank(pet.xp).stage
+if(pet.version!==4){pet.stage=current;pet.version=4;save()}
+if(pet.stage!==current){
+ if(pet.stage!=null)msg='✨ New stage · '+age(pet,current)+'!'
+ pet.stage=current;save()
+}
+decay()
+let low=pet.stats.indexOf(Math.min(...pet.stats))
+main.innerHTML='<div class="row"><strong>'+safe(pet.user)+' &amp; '+safe(pet.name)+'</strong><span class="level">★ Lv. '+rank(pet.xp).level+'</span><button onclick="dress()">Dress up</button></div>'+pathView()+'<div class="stats">'+['Food','Fun','Clean','Energy'].map((t,i)=>t+'<progress aria-label="'+t+'" style="--bar:'+['#f28748','#e96198','#459ada','#53b77d'][i]+'" max="100" value="'+pet.stats[i]+'"></progress>').map(s=>'<div>'+s+'</div>').join('')+'</div><div class="scene"><span role="status" class="bubble">'+safe(msg||(pet.stats[low]<40?['Snack time?','Let’s play!','Bubble bath?','Nap time?'][low]:'Let’s have fun!'))+'</span><div class="flowers"><span>🌼🌷</span><span></span><span>🌷🌼</span></div><button aria-label="Cuddle" onclick="care(4)">'+pal(pet,sleep)+'</button><span id="hug"></span></div><div class="actions">'+['🧺 Feed','🎾 Play','🫧 Wash','🌙 Nap'].map((s,i)=>'<button style="--bg:'+['#ffdabd','#f7cbe4','#bce7ff','#dfd5ff'][i]+'" onclick="'+['pantry()','playMenu()','room(false)','room(true)'][i]+'"><span>'+s.split(' ')[0]+'</span>'+s.split(' ')[1]+'</button>').join('')+'</div><div class="extras"><button onclick="farm()">🌱 Farm</button><button onclick="danceMenu()">💃 Dance</button><button onclick="study()">📚 Study</button></div><small>'+unlocks()+'/100 outfits · '+ (rank(pet.xp).left?rank(pet.xp).left+' ★ to level up':'Max level')+' • '+pet.xp+' ★ earned</small>'
+hugLabel()
+}
+function care(i){
+if(i!==4&&i!==1)return
+if(i===4){
+ try{let recent=JSON.parse(localStorage.getItem(prefix+pet.id));if(recent?.lastHug>pet.lastHug||recent?.lastHug&&!pet.lastHug)pet.lastHug=recent.lastHug}catch{}
+ if(cuddleWait()){hugLabel();return}
+ pet.lastHug=Date.now()
+}
+decay();let gain=i==4?1:i==1?2:1
+let j=i==4?1:i
+pet.stats[j]=Math.min(100,pet.stats[j]+(i==4?8:35))
+if(i==1)pet.stats[3]=Math.max(15,pet.stats[3]-6)
+pet.xp+=gain;save();home(['Crunch! Yum! 🍎','All pairs found! 🎉','Squeaky clean! 🫧','Zzz… 💤','Big hugs! 💕'][i]+' +'+gain+' ★',i==3)
+if(i!=3)document.querySelector('.scene svg').animate([{transform:'translateY(-15px) rotate(6deg)'},{transform:'none'}],350)
+clearTimeout(timer);timer=setTimeout(()=>{if(pet&&!box.open)home()},1900)
+}
+const colors=['#ea526f','#4584ca','#ffcc47','#b089ee','#58ce9b','#ff9256','#ff98c7','#6dcde1','#914eb6','#504975']
+function unlocks(){return Math.min(100,Math.floor(pet.xp/4))}
+function rank(x){
+ let level=1,cost=10
+ while(level<100&&x>=cost){x-=cost;level++;cost+=2}
+ return {level,cost,earned:level===100?cost:x,left:level===100?0:cost-x,stage:Math.floor((level-1)/10)}
+}
+function age(a,s){return [pets[a.type][0],'Junior','Scout','Teen','Explorer','Adult','Guardian','Hero','Elder','Legend'][s]}
+function pathView(){
+ let r=rank(pet.xp)
+ return '<button class="progression" onclick="growth()">'+age(pet,r.stage)+'<progress aria-label="Level progress" max="'+r.cost+'" value="'+r.earned+'"></progress>'+(r.left?r.earned+' / '+r.cost+' ★':'MAX')+' ›</button>'
+}
+function growth(){
+ let r=rank(pet.xp)
+ modal('<h2>'+safe(pet.name)+'’s growth</h2><div class="evo">'+Array.from({length:10},(_,s)=>'<div class="'+(s===r.stage?'now':'')+'">'+art(pet.type,false,0,-1,s)+age(pet,s)+'<br>Lv. '+(10*s+1)+'–'+(10*s+10)+'<br>'+10*s*(10*s+9)+' ★</div>').join('')+'</div>'+(r.left?r.left+' ★ to level '+(r.level+1):'Level 100 · You’re a legend!'))
+ box.classList.add('wide')
+}
+function aura(s,p,e,pair){
+ if(!s)return ''
+ let c=colors[s]
+ let wing=p('M49 112Q4 100 6 57L24 76L24 58Q55 78 49 112Z',c,2)+p('M39 100L19 79','none',2)
+ return pair((s>=6?wing:'')+(s>=3?e(14,43,4,4,c,1):'')+(s>=4?p('M15 12L18 22L26 25L18 28L15 37L12 28L4 25L12 22Z',c,1.5):'')+(s>=8?e(28,5,4,4,'#ffda56',1):''))+(s===9?e(80,-15,44,6,'#ffda56',2):'')
+}
+function outfit(a){
+ return a.gear||[a.suit??-1,-1,-1,a.suit>=0?a.suit:a.hat?99+a.hat:-1,-1,-1]
+}
+function pal(a=pet,sleep=false,gear=outfit(a)){
+ return art(a.type,sleep,gear[3]>=100?gear[3]-99:0,gear[0],rank(a.xp).stage,gear)
+}
+const catalog=[["Harvest", "🌽", "ffbb43", "M48 24L55 1L99 0L112 24Q149 37 80 36Q11 37 48 24Z", "M49 22H111L107 14H52Z"], ["Stargazer", "⭐", "8664dc", "M37 29L52 19L76 -16L111 -4L87 2L110 20L125 30Z", "M75 1L79 8L87 9L81 15L83 23L75 19L68 23L69 15L63 9L72 8Z"], ["Baker", "🥐", "fffbed", "M54 34V18C23 11 45 -14 63 -4Q80 -28 98 -4C126 -16 132 18 105 18V34Z", "M54 25H105V33H54Z"], ["Sailor", "⚓", "f8faf8", "M52 32L36 0Q80 17 124 0L108 32Z", "M46 18L113 18L109 26H50Z"], ["Monarch", "👑", "ffca43", "M48 31L35 -5L66 12L80 -15L94 12L125 -5L112 31Z", "M80 4L90 16L80 27L70 16Z"], ["Ranger", "🌲", "65bc86", "M27 28L50 17L59 -5L80 2L101 -5L110 17L133 28Z", "M79 18Q99 -20 120 -13Q111 9 79 18Z"], ["Painter", "🎨", "fa6877", "M48 33C-1 -1 69 -11 89 -5L99 -14L105 -8L101 0Q144 25 100 33Z", "M50 25Q80 16 105 24L100 33H50Z"], ["Aviator", "✈️", "b77855", "M39 42V11Q80 -28 121 11V42H109L100 27H60L51 42Z", "M48 8H73L80 14L87 8H112V21Q95 36 80 20Q65 36 48 21Z"], ["Pop Idol", "🎤", "ff82ae", "M32 38Q31 -10 80 -9Q129 -10 128 38H112Q111 4 80 4Q49 4 48 38Z", "M25 21H46V49H25ZM114 21H135V49H114Z"], ["Knight", "🏰", "a7bad7", "M39 37Q40 3 73 1L74 -10Q103 -23 118 -5L91 -4L87 2Q120 6 121 37L80 30Z", "M43 17H117L80 39Z"], ["Bee", "🍯", "ffcf42", "M44 30Q47 -5 80 -3Q113 -5 116 30Z", "M66 2L50 -9Q37 -5 42 -15Q52 -24 54 -12L69 0ZM94 2L110 -9Q123 -5 118 -15Q108 -24 106 -12L91 0ZM48 12H112L115 20H45Z"], ["Bunny", "🥕", "fff7ed", "M43 32Q45 14 59 13C26 -23 63 -31 73 10H87C98 -31 134 -23 101 13Q116 17 117 32Z", "M61 9L50 -11L66 7ZM99 9L110 -11L94 7Z"], ["Froggy", "🐸", "7fce5e", "M40 33Q40 14 50 9C40 -19 78 -22 78 5H82C82 -22 120 -19 110 9Q120 13 120 33Z", "M56 1a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M92 1a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"], ["Shark", "🦈", "68b4dd", "M34 28Q49 5 70 7Q74 -15 98 -17L93 6Q116 9 126 28L115 39L105 28L94 39L82 28L70 39L59 28L48 39Z", "M53 19L70 13L66 21ZM107 19L90 13L94 21Z"], ["Butterfly", "🦋", "b383fa", "M80 25C23 -60 1 12 54 16C22 26 64 58 80 25C96 58 138 26 106 16C159 12 137 -60 80 25Z", "M78 24L41 0L51 13ZM82 24L119 0L109 13Z"], ["Ladybird", "🐞", "fb5159", "M42 32Q43 -9 80 -9Q117 -9 118 32Z", "M79 -8H81V31H79ZM55 13a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M93 13a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"], ["Ducky", "🦆", "ffe45d", "M41 31Q38 5 67 3L59 -9L78 -2L86 -14L92 4Q121 6 119 31Z", "M59 24Q80 11 101 24Q80 45 59 24Z"], ["Fox Cub", "🦊", "ff8c43", "M39 31L28 -12L66 7L80 1L94 7L132 -12L121 31L80 38Z", "M41 19L72 24L80 37L88 24L119 19L80 40Z"], ["Panda", "🐼", "fffbef", "M41 31Q40 19 47 12C17 -3 49 -33 61 3Q81 -4 99 3C111 -33 143 -3 113 12Q120 19 119 31Z", "M53 24Q61 2 72 14Q71 29 53 24ZM107 24Q99 2 88 14Q89 29 107 24Z"], ["Moose", "🦌", "c98858", "M45 32L41 13L16 3L12 -16L24 -4L34 -17L36 1L55 10Q80 2 105 10L124 1L126 -17L136 -4L148 -16L144 3L119 13L115 32Z", "M58 27Q80 6 102 27Z"], ["Rocket", "🚀", "dbeaf9", "M49 29L42 10L63 16Q64 -5 80 -18Q96 -5 97 16L118 10L111 29Z", "M72 7a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"], ["Saturn", "🪐", "ffb852", "M50 27Q38 -13 80 -13Q122 -13 110 27Z", "M20 30L130 -3L140 3L32 39Z"], ["Moonbeam", "🌙", "ffdc64", "M63 29Q36 0 85 -19Q52 19 110 7Q103 30 63 29Z", "M94 -16L98 -6L108 -2L98 2L94 11L90 2L80 -2L90 -6Z"], ["Alien", "👽", "8ad989", "M39 28Q44 7 72 4L76 -7Q60 -21 80 -21Q100 -21 84 -7L88 4Q116 7 121 28Z", "M56 20L47 9L68 15ZM104 20L113 9L92 15Z"], ["Orbit", "🛰️", "95bbff", "M26 30L18 0L55 4L61 13L70 -6H90L99 13L105 4L142 0L134 30L99 24L96 34H64L61 24Z", "M31 4L34 27M44 5L47 26M129 4L126 27M116 5L113 26M72 6H88V24H72Z"], ["Comet", "☄️", "ff7e5d", "M31 25L71 6L38 3L93 -6C129 -9 130 28 99 33L61 35L76 24Z", "M88 12a11 11 0 1 0 22 0a11 11 0 1 0 -22 0"], ["Robot", "🤖", "86dadd", "M42 30V19H30V6H42V-4H75V-15H85V-4H118V6H130V19H118V30Z", "M53 6H107V19H53Z"], ["Sunrise", "☀️", "ffb82b", "M39 32L23 13L44 15L39 -7L61 3L80 -19L99 3L121 -7L116 15L137 13L121 32Z", "M55 29Q80 -12 105 29Z"], ["Astro", "🧑‍🚀", "e4eefe", "M30 39V16H41Q45 -15 80 -15Q115 -15 119 16H130V39H108L98 26H62L52 39Z", "M49 20Q59 -12 101 -3L110 20Z"], ["UFO", "🛸", "8ce9de", "M19 20L50 8Q80 -40 110 8L141 20L118 34H42Z", "M22 21H138L118 31H42Z"], ["Apple", "🍎", "f5605d", "M44 29Q27 -8 74 1L78 -13H86L84 2Q136 -8 116 29Z", "M83 1Q95 -23 115 -13Q110 -1 83 1Z"], ["Pineapple", "🍍", "ffd357", "M47 32Q42 2 68 1L54 -11L73 -7L80 -20L87 -7L106 -11L92 1Q118 2 113 32Z", "M54 11L71 30L88 11L105 30M54 30L71 11L88 30L105 11"], ["Melon", "🍉", "72cc7b", "M28 -5H132Q80 76 28 -5Z", "M42 2H118Q80 51 42 2Z"], ["Mushroom", "🍄", "f36467", "M24 22Q80 -57 136 22Q140 33 80 30Q20 33 24 22Z", "M70 0a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M40 16h13v9H40ZM107 16h13v9H107Z"], ["Cupcake", "🧁", "ff9ed0", "M53 33L46 12Q35 2 60 0Q56 -10 81 -17Q98 -9 98 0Q125 3 114 12L107 33Z", "M47 12H113L108 31H52ZM62 13L65 30M80 13V30M98 13L95 30"], ["Pizza", "🍕", "ffcd5d", "M24 27L104 -15Q129 -6 134 18Z", "M106 -15Q130 -3 133 17L122 18L96 -10ZM80 6a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"], ["Burger", "🍔", "faba6c", "M32 15Q80 -34 128 15V27Q126 35 80 35Q34 35 32 27Z", "M31 13H129V24L97 23L80 31L69 24H31Z"], ["Cherry", "🍒", "ed496d", "M37 19C37 -5 72 -4 72 19C72 41 37 41 37 19ZM88 19C88 -4 123 -5 123 19C123 41 88 41 88 19Z", "M54 4L81 -16L106 4L80 -9ZM80 -13Q96 -25 109 -13Z"], ["Donut", "🍩", "d7985a", "M42 27C14 -12 95 -27 117 4Q135 27 110 32Z", "M47 19Q30 -5 79 -10Q118 -10 116 17L99 10L90 22L78 11L58 24ZM68 4Q80 -3 92 4Q80 15 68 4Z"], ["Sundae", "🍨", "ffb7d0", "M41 10Q27 -14 61 -5Q80 -36 99 -5Q132 -15 119 10L105 29H55Z", "M36 10H124Q80 57 36 10Z"], ["Captain", "🚢", "fffbed", "M31 2L80 -12L129 2L111 26H49Z", "M46 16H114Q80 49 46 16Z"], ["Pirate", "🏴‍☠️", "54496f", "M23 6L50 14Q80 -42 110 14L137 6L113 32H47Z", "M68 0L92 20M92 0L68 20"], ["Pearl", "🐚", "f6b9de", "M70 31L34 11Q28 -4 52 3Q53 -16 70 -7Q81 -26 90 -7Q109 -16 108 3Q132 -4 126 11L90 31Z", "M80 23L53 4M80 23V-8M80 23L107 4"], ["Octopus", "🐙", "fb8599", "M43 17C50 -28 110 -28 117 17Q144 45 109 29Q96 48 82 28Q62 48 54 28Q18 45 43 17Z", "M62 7H69V15H62ZM91 7H98V15H91Z"], ["Wave", "🌊", "58b7f2", "M27 30Q63 -43 115 -4Q71 -10 97 15L133 9L119 30Z", "M35 29Q71 -18 92 -5Q68 1 72 29Z"], ["Crab", "🦀", "ff674a", "M42 30L15 6L17 -16L28 -1L42 -11L38 11Q80 -8 122 11L118 -11L132 -1L143 -16L145 6L118 30Z", "M60 11V22M100 11V22"], ["Diver", "🤿", "ec9b44", "M36 33V10H48Q80 -28 112 10H124V33Z", "M57 29V6H103V29ZM68 6V28M81 6V28M94 6V28"], ["Lighthouse", "🚨", "f7efe0", "M45 32L59 3L53 1L80 -17L107 1L101 3L115 32Z", "M57 8H103L110 21H50Z"], ["Seahorse", "🐠", "55d1c9", "M53 34L43 3L60 12L60 -9L80 4L94 -16L97 6L119 -1L108 30Z", "M58 27L80 13L103 27Z"], ["Lifeguard", "🛟", "fc875b", "M31 17C31 -24 129 -24 129 17Q129 33 80 33Q31 33 31 17Z", "M52 12Q80 -5 108 12Q80 28 52 12ZM39 3L50 10M110 10L121 3"], ["Leaf", "🍃", "69c176", "M23 24Q60 -20 136 -9Q109 41 23 24Z", "M25 25L118 -3M52 17L63 1M71 11L90 23"], ["Lotus", "🪷", "ff98c1", "M80 35Q42 30 30 1L58 13L48 -11L80 8L112 -11L102 13L130 1Q118 30 80 35Z", "M80 31Q53 8 80 -17Q107 8 80 31Z"], ["Cactus", "🌵", "5fc885", "M69 31V20Q36 20 40 -9H53Q49 9 68 7V-8Q80 -26 92 -8V12Q111 10 106 -3H120Q120 25 92 24V32Z", "M79 -3V25M47 1V6M113 5V12"], ["Sprout", "🌱", "98da67", "M40 30Q80 4 120 30Z", "M80 20Q36 17 38 -12Q80 -11 80 20Q88 -23 122 -11Q118 17 80 20Z"], ["Rose", "🌹", "ef5679", "M44 15Q28 -14 66 -8Q88 -28 103 -5Q146 7 101 28L67 33Z", "M58 10Q80 -11 97 7L79 22L69 9L83 6"], ["Blossom", "🌸", "fac9ef", "M41 13Q25 -11 56 -6Q77 -31 92 -6Q130 -20 119 12Q142 25 107 28Q90 43 69 26Q25 39 41 13Z", "M67 8a13 11 0 1 0 26 0a13 11 0 1 0 -26 0"], ["Acorn", "🌰", "cd905b", "M42 12Q80 -24 118 12Q80 56 42 12Z", "M38 11Q49 -4 76 -6L79 -17L88 -14L84 -5Q110 -2 122 11Z"], ["Sunflower", "🌻", "ffce39", "M44 31L25 19L42 9L33 -6L59 1L70 -18L80 -4L99 -17L100 2L128 -4L117 10L135 23L109 31Z", "M55 17Q80 -13 105 17Q80 44 55 17Z"], ["Bamboo", "🎋", "78c674", "M53 31L48 -11H60L68 31ZM73 31V-18H87V31ZM93 31L102 -10H114L107 31Z", "M47 3H62M72 -5H88M99 9H114M74 13H86"], ["Tulip", "🌷", "fd8f94", "M38 -9L63 4L80 -17L99 3L122 -9Q116 35 80 34Q40 35 38 -9Z", "M38 -8Q93 4 80 32Q84 11 120 -8"], ["Builder", "🏗️", "ffb72f", "M27 27V20H42Q47 -10 80 -9Q113 -10 118 20H133V27Z", "M72 18V-12H88V18ZM34 21H126V26H34Z"], ["Medic", "🩺", "fffafa", "M51 34L37 -2Q80 -12 123 -2L109 34Z", "M74 0H86V8H95V19H86V27H74V19H65V8H74Z"], ["Detective", "🔎", "c49b69", "M24 30L42 12L65 -2L59 -10L85 -11L83 -5Q115 -1 136 30Z", "M50 11L104 31M106 7L66 30M74 -3L85 29"], ["Courier", "✉️", "6aa8fb", "M32 8L104 -9L125 9L112 31H49Z", "M56 4H97V24H56ZM56 4L76 16L97 4"], ["Fire Crew", "🚒", "f35745", "M29 29L42 16Q46 -5 73 -7L76 -15H84L88 -7Q114 -3 119 16L139 27Z", "M65 0L80 -5L95 0V15L80 25L65 15Z"], ["Conductor", "🚂", "728cba", "M40 -4H120L112 28H48Z", "M48 21L24 33L110 26ZM56 1V19M71 1V19M86 1V19M101 1V19"], ["Explorer", "🧭", "dbb783", "M18 27L46 17Q48 -8 80 -8Q112 -8 114 17L142 27L81 37Z", "M47 15H113V22H47ZM78 -9H82V12H78Z"], ["Scholar", "📚", "484377", "M49 12H111V34H49Z", "M15 4L80 -14L145 4L80 23ZM132 7V34L126 40H138L132 34"], ["Inventor", "⚙️", "ce805c", "M38 31L49 -9L82 -1L105 -12L124 28Z", "M45 9H75V27H45ZM86 5H115V23H86ZM75 14H86"], ["Barista", "☕", "fffbeb", "M43 3H111Q142 -1 126 19L104 24Q85 47 48 22Z", "M44 3Q77 -10 111 3Q77 15 44 3ZM112 8L109 17L122 11Z"], ["Racer", "🏎️", "ff535e", "M40 35L38 11Q61 -24 110 -1L129 23L100 33Z", "M60 9H115L126 21H65Z"], ["Skater", "🛹", "82c0ed", "M26 12Q47 24 58 9H105L132 1L118 24H47Z", "M45 27a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M100 27a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"], ["Slalom", "🎿", "ff8793", "M38 31Q50 4 73 0C51 -22 109 -22 87 0Q117 3 122 31Z", "M40 24L60 13L81 23L99 13L120 23L116 31H43Z"], ["Goalie", "⚽", "6fd1a3", "M36 28L49 -5L109 -10L125 30Z", "M69 7L79 0L92 7L89 21H73ZM79 0V-7M69 7L49 3M92 7L113 0M73 21L59 29M89 21L101 29"], ["Baseball", "⚾", "f25567", "M37 29Q38 -9 78 -8Q110 -9 112 14L145 24L110 29Z", "M74 -8Q59 7 67 26M82 -8Q101 2 98 27M106 18L137 23"], ["Tennis", "🎾", "aff063", "M34 25L44 6H116L128 22L102 36L60 33Z", "M43 8H117L121 17H39Z"], ["Cyclist", "🚴", "5bc6ed", "M21 14Q93 -31 130 15L114 28L56 33Z", "M35 12L85 1L53 15ZM70 19L111 9L88 20Z"], ["Basketball", "🏀", "f69043", "M45 32L46 4L61 -11L99 -11L114 4L115 32Z", "M46 4H114M80 -11V31M59 5L70 32M101 5L90 32"], ["Swimmer", "🏊", "73def9", "M37 41Q29 -6 73 -7L111 1Q128 19 122 41L98 22L61 25Z", "M38 23Q55 8 75 15L98 8L119 17"], ["Champion", "🏆", "ffd758", "M56 -9H104L101 13L86 21V25L101 30H59L74 25V21L59 13Z", "M56 -4H34Q36 14 60 12M104 -4H126Q124 14 100 12"], ["Dragon", "🐲", "5cd589", "M37 28L30 -6L56 11L70 -20L84 6L110 -16L108 8L133 -3L116 31Z", "M49 16L72 21L58 26ZM111 16L88 21L102 26Z"], ["Unicorn", "🦄", "e1adff", "M39 33L29 -5L63 17L80 -19L97 17L131 -5L121 33Z", "M80 -17L68 17H92ZM73 4L86 0M71 12L89 9"], ["Jester", "🎪", "ed668a", "M34 20Q16 -23 59 4Q80 -31 99 4Q144 -23 126 20L110 8L108 32H52L50 8Z", "M60 30L80 -10L100 30Z"], ["Fairy", "🧚", "f9baff", "M23 -10Q66 -9 80 24Q94 -9 137 -10L110 12L130 23L96 32H64L30 23L50 12Z", "M67 23L80 5L93 23L80 38Z"], ["Viking", "⛵", "9aa7c7", "M45 27Q80 -27 115 27Z", "M52 11Q25 12 21 -16Q10 28 47 27ZM108 11Q135 12 139 -16Q150 28 113 27Z"], ["Genie", "🪔", "7fb3e7", "M36 22Q17 -9 80 1Q143 -9 124 22Q99 40 80 24Q61 40 36 22Z", "M78 13Q59 -9 100 -20Q99 0 78 13ZM69 17L80 6L91 17L80 30Z"], ["Phoenix", "🔥", "ff7446", "M48 29Q24 11 46 -8L62 11L79 -20L89 7L113 -9Q132 19 100 33Z", "M68 29L80 2L95 29Z"], ["Castle", "🏯", "aaa6db", "M38 29V-9H52V2H64V-9H76V2H87V-9H99V2H108V-9H122V29Z", "M70 29V17Q80 5 90 17V29Z"], ["Crystal", "💎", "8ae5ef", "M32 6L52 -10H109L128 6L80 38Z", "M33 6H128M52 -10L80 38L109 -10M60 6L80 -10L99 6"], ["Ninja", "🥷", "514e75", "M42 32L45 7L118 5L139 -12L135 7L152 15L117 17L116 33Z", "M65 8H95V28H65ZM80 9L88 18L80 26L72 18Z"], ["Rainbow", "🌈", "ff9680", "M24 30Q80 -63 136 30H114Q80 -15 46 30Z", "M35 29Q80 -39 125 29L116 30Q80 -18 44 30Z"], ["Thunder", "⚡", "ffdb52", "M41 26L69 -12L115 -17L93 3H127L64 39L72 19Z", "M83 -4L59 14H83L79 24L105 8H77Z"], ["Snowflake", "❄️", "aff5ff", "M32 31L45 -3L56 15L80 -19L99 15L117 -3L128 31Z", "M80 -9V30M61 2L99 26M61 26L99 2M54 14H106"], ["Cloud", "☁️", "ffffff", "M42 30C7 28 20 -4 49 7C51 -24 95 -24 99 -3Q118 -6 120 9C153 0 148 33 118 30Z", "M53 13L48 22M81 10L76 19M109 13L104 22"], ["Umbrella", "☂️", "ff759a", "M16 22Q80 -44 144 22Q127 13 112 27Q96 12 80 27Q64 12 48 27Q33 13 16 22Z", "M48 27Q53 3 80 -11Q107 3 112 27Q96 12 80 27Q64 12 48 27Z"], ["Music", "🎵", "bb83ec", "M51 18V-6L109 -19V19Q89 37 83 21Q82 8 103 10V-6L58 5V24Q28 43 32 23Q34 16 51 18Z", "M53 -2L106 -13"], ["Carnival", "🎭", "f7bd43", "M26 0L80 13L134 0L117 33L96 38L80 29L64 38L43 33Z", "M42 11L71 20L54 25ZM118 11L89 20L106 25Z"], ["Origami", "🕊️", "efe7fc", "M18 13L60 9L94 -19L92 10L142 0L104 23L109 35L47 31Z", "M47 31L94 -19L74 21L142 0L72 33Z"], ["Festival", "🏮", "f44e55", "M48 1L57 -9H103L112 1V23L103 30H57L48 23Z", "M59 -8Q43 10 59 30M72 -8V30M88 -8V30M101 -8Q117 10 101 30"], ["Legend", "🏅", "ffd962", "M25 -4L58 9L56 -12L80 5L104 -12L102 9L135 -4L115 32H45Z", "M80 -18L88 0L107 3L93 15L96 32L80 23L64 32L67 15L53 3L72 0Z"]]
+const labels=[[],['Jeans','Cargo','Joggers','Shorts','Bloomers','Chaps','Pleats','Flared','Patchwork','Armour'],['Trainers','Boots','Sandals','Clogs','Skates','Slippers','Loafers','Claws','Wing tips','Elf shoes'],[],['Round','Hearts','Visor','Stars','Cat eye','Retro','Pixels','Aviator','Butterfly','Goggles'],['Sword','Hammer','Trident','Bow','Axe','Boomerang','Shield','Fan','Slingshot','Bubble gun']]
+function pieces(gear,p,e,pair,sleep){
+const [top,bottom,shoe,hat,glass,weapon]=gear,w='#fff5dc',gold='#ffcf50',metal='#bce6ff'
+let b='',h='',hand=''
+const paths=(i,defs,f=colors[i],accent=w)=>{let [shape,detail]=defs[i].split('|');return p(shape,f,2.3)+p(detail,accent,1.6)}
+if(bottom>=0)b+='<g class="pants">'+paths(bottom,[
+'M48 111H112V134H84L80 127L76 134H48Z|M49 124H71V127H49ZM89 124H111V127H89Z',
+'M45 110H115V132H84L80 125L76 132H45Z|M41 119H59V130H41ZM101 119H119V130H101Z',
+'M44 112H116L107 135H86L80 123L74 135H53Z|M49 114L56 131M111 114L104 131',
+'M50 111H110L117 126H84L80 121L76 126H43Z|M48 121H70M90 121H112',
+'M53 110H107Q136 135 82 131L80 126L78 131Q24 135 53 110Z|M50 120L60 128M110 120L100 128',
+'M46 112H114V134L97 129L80 122L63 129L46 134Z|M63 118L50 131M97 118L110 131',
+'M52 114H108L123 132L105 129L93 134L80 130L67 134L55 129L37 132Z|M60 118L55 129M100 118L105 129M80 118V130',
+'M54 112H106L125 134H85L80 124L75 134H35Z|M40 130H73M87 130H120',
+'M45 110H115L111 135H83L79 126L75 132H48Z|M51 121L65 118L68 128L54 130ZM92 120H107V128H92Z',
+'M43 112H117L110 133L92 136L80 125L68 136L50 133Z|M44 118L61 123L74 117L70 126L61 130L49 126ZM116 118L99 123L86 117L90 126L99 130L111 126Z'
+])+'</g>'
+if(shoe>=0)b+=pair(paths(shoe,[
+'M33 139Q31 129 46 131L55 126L66 131V141H33Z|M34 138H65M45 130L49 134M51 128L55 132',
+'M34 141Q28 131 45 131V122H64V141Z|M42 121H66V126H42Z',
+'M33 135H67V140H33Z|M40 135Q47 119 57 135H53Q46 127 45 135Z',
+'M31 137Q30 124 56 129L67 139H34Z|M37 133H41M45 132H48M54 133H57',
+'M32 136Q32 128 47 128L55 122L65 125V136Z|M40 136V142H60V136M31 140L37 142H66',
+'M30 139Q30 123 49 129L65 137V141H31Z|M36 130Q28 114 43 128Q49 114 44 131Z',
+'M30 138Q32 128 43 131L48 126L64 131V141H30Z|M42 131H55V136H42Z',
+'M31 138L40 126H64L68 139Z|M33 136L34 144L42 136L46 144L53 136L58 144L62 136Z',
+'M36 141L44 128L66 130V141Z|M46 135L25 122L29 131L23 130L35 137Z',
+'M26 124Q37 138 52 126L64 132V141Q23 145 26 124Z|M22 124L26 119L31 124L26 129Z'
+]))
+if(top>=0){
+ let [,icon,tint]=catalog[top],j=top%10,k=Math.floor(top/10)
+ let edge=['L48 102L51 116L57 110','L32 120L40 116L48 122L56 106','Q26 91 38 110Q42 120 54 110','L34 105L38 113L54 108','L39 92L36 102L45 110L39 119L56 113','L29 111L44 111L44 118L56 111','Q26 105 39 119L49 113L55 117','L48 96L32 115L40 120L55 110','L35 91L44 104L28 111L45 114L55 108','L35 96L32 107L44 106L39 116L55 112'][j]
+ let hem=['L53 119H80','L46 121L80 118','L54 118L80 123','L48 118L62 122L80 119','L53 121L65 118L80 122','L48 123L68 119H80','L51 119L61 122L69 119L80 122','L54 116Q63 122 80 120','L42 120L55 123L80 116','L53 116L58 122L80 120'][k]
+ let trim=['M58 102V116H67V102Z','M52 109L67 117L67 112L55 104Z','M54 104H68V110H54Z','M57 106L63 115L68 106Z','M55 114L67 105V115Z','M57 102L65 103L61 115Z','M55 113H67V116H55Z','M56 105L63 109L58 114L67 116V105Z','M56 112Q58 100 68 109L63 116Z','M55 108L59 114L63 108L67 114L68 104Z'][k]
+ b+='<g class="shirt">'+pair(p('M81 93L54 96'+edge+hem+'V93Z','#'+tint,2.2)+p(trim,colors[(k+j+1)%10],1.2))+e(80,109,11,10,w,1.4)+'<text x="80" y="114" font-size="14" text-anchor="middle" stroke="none">'+icon+'</text></g>'
+}
+if(hat>=0&&hat<100){let [,,color,shape,detail]=catalog[hat];h+=p(shape,'#'+color)+p(detail,['#975132',gold,'#e45f75','#5591d8','#ef4776','#354353','#ff8f48','#8adedb','#ffcf4e','#af7ef5'][hat%10],2)}
+if(glass>=0&&!sleep){
+ let lens=['M39 66a17 16 0 1 0 34 0a17 16 0 1 0 -34 0','M56 83Q22 60 44 53Q52 49 56 58Q65 46 74 58Q80 66 56 83Z','M33 57H81V76H40Z','M56 47L62 59L77 60L66 70L70 84L56 76L42 84L46 70L35 60L50 59Z','M27 50Q59 56 74 61Q72 85 47 77Z','M36 55H74V78H36Z','M32 56H76V69H69V76H42V69H37V64H32Z','M38 60Q44 48 74 59Q70 89 47 78Q36 74 38 60Z','M31 52Q48 47 74 62L68 81Q43 87 45 72Z','M38 52H67L76 62V74L69 82H43L34 72V60Z'][glass]
+ h+=p('M27 62H133',ink,4)+pair(p(lens,'#373557',4).replace('<path','<path style="stroke:'+colors[glass]+'"')+p('M47 66L53 60M55 66L59 62',w,2))
+}
+if(weapon>=0)hand=paths(weapon,[
+'M114 121L120 87L115 55L127 39L137 56L128 89L128 121Z|M106 89H141V96H106ZM126 55L124 82',
+'M117 123V76H99V51H149V76H129V123Z|M105 52H111V75H105ZM137 52H143V75H137Z',
+'M120 122V86L104 76V53L113 68L119 70L124 41L130 70L137 67L144 50V76L129 86V122Z|M115 84H134V90H115Z',
+'M109 43Q164 77 111 124Q146 77 109 43Z|M109 44L111 123M103 84H148L140 78L140 89L148 84',
+'M118 124V53H129V65L146 53Q156 74 144 88L129 78V124Z|M106 62L118 65V77L106 82Z',
+'M102 50L143 69Q152 72 144 82L113 121L105 114L128 78L97 60Z|M109 54L104 64M115 101L125 106',
+'M98 72L123 64L149 72Q151 110 123 125Q96 112 98 72Z|M123 76L129 87L140 89L131 97L133 109L123 103L112 109L115 96L105 88L118 87Z',
+'M121 118L90 68Q119 39 153 65L126 118Z|M123 111L105 57M123 111V52M123 111L141 57',
+'M118 122L118 95L99 67L109 60L123 82L137 60L147 67L130 95L130 122Z|M104 63L123 69L142 63M114 96H134V103H114Z',
+'M99 78H139V71H148V101H140V95H122L119 116H104L108 95H99Z|M110 78Q102 52 119 56Q139 56 130 78ZM140 53a6 6 0 1 0 12 0a6 6 0 1 0 -12 0'
+],['#9fddff','#fa8868','#ffda57','#bd875f','#90bddb','#f9a747','#4b9fe0','#fd6594','#ba8455','#7ad8df'][weapon],weapon===6?gold:w)
+return ['<g class="garment">'+b+'</g>','<g class="headwear">'+h+'</g>',hand?'<g class="held" transform="translate(18 9)">'+hand+'</g>':'']
+}
+const tabs=['Sets','Shirts','Pants','Shoes','Hats','Shades','Weapons']
+function price(k,n){return n<0?0:k===0||k===3?n>=100?(n-99)*5:(n+1)*4:[0,8,12,0,16,20][k]+n*24}
+function titleOf(k,n){return n<0?'None':k===0||k===3?n>=100?['Bow','Crown','Top hat'][n-100]:catalog[n][0]:labels[k][n]}
+function itemImage(t,n,test){
+ if(!t)return pal(pet,false,test)
+ let isolated=[-1,-1,-1,-1,-1,-1];isolated[t-1]=n
+ let view=['','22 87 116 40','29 107 102 33','17 119 126 28','6 -43 148 72','20 24 120 46','86 34 72 98'][t]
+ let svg=art(pet.type,false,t===4&&n>=100?n-99:0,isolated[0],0,isolated)
+ if(t!==4||n<100){
+ let holder=document.createElement('template');holder.innerHTML=svg
+ let root=holder.content.firstElementChild
+ let piece=root.querySelector(t===6?'.held':t<4?'.garment':'.headwear')
+ piece.removeAttribute('transform')
+ root.replaceChildren(piece)
+ if(t===4)view='6 -25 148 80'
+ if(t===5)view='20 43 120 46'
+ svg=root.outerHTML
+ }
+ return svg.replace(/viewBox="[^"]*"/,'viewBox="'+view+'"')
+}
+let draft,tab,page
+function dress(t=0,pg=0,reset=true){
+ if(reset)draft=outfit(pet).slice()
+ tab=t;page=pg
+ let k=t-1,pages=t===4?11:t<=1?10:1
+ let options=Array.from({length:Math.min(10,(t===4?103:100)-pg*10)},(_,i)=>i+pg*10)
+ modal('<h2>Dress-up room</h2><div class="studio"><section><div id="mirror"></div><div id="look"></div><button class="go" id="apply" onclick="wear()">Wear it</button></section><section><div class="tabs">'+tabs.map((label,i)=>'<button aria-pressed="'+(t===i)+'" onclick="dress('+i+',0,false)">'+label+'</button>').join('')+'</div><div class="pager"><button onclick="dress(tab,(page+'+(pages-1)+')%'+pages+',false)" '+(pages===1?'disabled':'')+'>‹</button><button onclick="preview(-1)">Remove '+(t?tabs[t].toLowerCase():'all')+'</button><button onclick="dress(tab,(page+1)%'+pages+',false)" '+(pages===1?'disabled':'')+'>›</button></div>'+pet.xp+' ★ · Page '+(pg+1)+' of '+pages+'<div class="rack">'+options.map(n=>{
+ let test=tryItem(n),cost=price(Math.max(k,0),n)
+ return '<button data-item="'+n+'" onclick="preview('+n+')">'+itemImage(t,n,test)+'<span>'+titleOf(Math.max(0,k),n)+'</span>'+'<br>'+(cost>pet.xp?'🔒'+cost+'★':'Try on')+'</button>'
+ }).join('')+'</div></section></div>')
+ box.classList.add('closet');preview()
+}
+function tryItem(n){let test=draft.slice();if(!tab)return [n,-1,-1,n,-1,-1];test[tab-1]=n;return test}
+function preview(n){
+ if(n!=null)draft=tryItem(n)
+ let cost=Math.max(...draft.map((x,i)=>price(i,x)))
+ box.querySelector('#mirror').innerHTML=pal(pet,false,draft)
+ box.querySelector('#look').textContent=(draft[Math.max(0,tab-1)]>=0?titleOf(Math.max(0,tab-1),draft[Math.max(0,tab-1)])+' · ':'')+draft.filter(x=>x>=0).length+'/6'
+ let apply=box.querySelector('#apply')
+ apply.disabled=cost>pet.xp;apply.textContent=apply.disabled?'🔒 '+(cost-pet.xp)+' more ★':'Wear it'
+ box.querySelectorAll('[data-item]').forEach(b=>b.setAttribute('aria-pressed',tab?Number(b.dataset.item)===draft[tab-1]:tryItem(Number(b.dataset.item)).every((v,i)=>draft[i]===v)))
+}
+function wear(){if(draft.some((n,k)=>price(k,n)>pet.xp))return;pet.gear=draft.slice();save();box.close();home('Looking good!')}
+function pantry(){
+ let basket=pet.basket||[0,0,0,0,0]
+ modal('<h2>Harvest basket</h2><p>'+(basket.some(Boolean)?'Pick a snack for '+safe(pet.name)+'!':'Plant, water and harvest a crop first.')+'</p>'+basket.map((q,i)=>q?'<button onclick="snack('+i+')">'+crops[i]+' '+names[i]+' × '+q+' · +'+points[i]+' ★</button>':'').join('')+'<button class="go" onclick="farm()">🌱 Sunny Farm</button>')
+}
+function cuddleWait(){return Math.max(0,Math.ceil(((pet.lastHug||0)+3600000-Date.now())/1000))}
+function hugLabel(){
+ const b=document.querySelector('#hug')
+ if(!pet||!b)return
+ let left=cuddleWait()
+ b.textContent=left?'Next cuddle in '+clock(left):'Tap your pal for a cuddle!'
+ b.previousElementSibling.setAttribute('aria-label',b.textContent)
+}
+setInterval(hugLabel,1000)
+function rain(){
+ let now=Date.now(),n=0
+ for(let v of pet.plots)if(v&&!v.end){v.duration=secs[v.i]*1000;v.end=now+v.duration;n++}
+ let label=box.querySelector('[role=status]')
+ if(!n){label.textContent='Plant some seeds first!';return}
+ save();tick();label.textContent='Rain watered '+n+(n===1?' plot!':' plots!')
+ let field=box.querySelector('.plots'),drops=document.createElement('span')
+ drops.className='rainfall';drops.setAttribute('aria-hidden','true')
+ drops.innerHTML=Array.from({length:35},(_,i)=>'<i style="left:'+((i*31)%99)+'%;animation-delay:'+(i%8)*.08+'s"></i>').join('')
+ field.append(drops);setTimeout(()=>drops.remove(),1800)
+}
+function playMenu(){
+ modal('<h2>Play together</h2><button onclick="match()">🃏 Match 5 pairs · 2 ★</button><button onclick="speeds()">🎾 Fetch · 1–3 ★</button><button onclick="peek()">🙈 Peekaboo · 1 ★</button><button onclick="hurdles()">🐾 Jump 5 hurdles · 1 ★</button>')
+}
+function speeds(){
+ modal('<h2>Fetch</h2><p>Choose a speed</p>'+['Easy','Quick','Turbo'].map((v,i)=>'<button onclick="fetchGame('+(i+1)+')">Speed '+(i+1)+' · '+v+' · '+(i+1)+' ★</button>').join('')+'<button onclick="playMenu()">Choose game</button>')
+}
+function peek(){
+ let spot=Math.floor(Math.random()*6),won=false
+ modal('<h2>Where’s '+safe(pet.name)+'?</h2><p role="status">Look for ears or eyes!</p><div class="hideout">'+['🌳','🪵','🌻','🪨','🌲','🍄'].map((x,i)=>'<button aria-label="'+['Tree','Log','Sunflower','Rock','Pine','Mushroom'][i]+'">'+(i===spot?'<span>'+pal(pet,false,[-1,-1,-1,-1,-1,-1])+'</span>':'')+'<b>'+x+'</b></button>').join('')+'</div><button id="again" hidden>Hide again</button><button onclick="playMenu()">Choose game</button>')
+ box.querySelectorAll('.hideout button').forEach((b,j)=>b.onclick=()=>{
+ if(won||b.disabled)return
+ if(j!==spot){b.disabled=true;box.querySelector('p').textContent='Keep looking!';return}
+ won=true;b.classList.add('found');reward(1,1,'You found me! +1 ★');box.querySelector('p').textContent='Peekaboo! +1 ★'
+ let again=box.querySelector('#again');again.hidden=false;again.onclick=peek
+ })
+}
+function hurdles(){
+ modal('<h2>Hurdle hop</h2><div id="score">0 / 5 cleared</div><div class="course">'+pal()+'<div class="zone">↓</div><div class="barrier"></div></div><p role="status">Jump when the hurdle reaches the green strip.</p><button class="go" id="jump">Start</button><button onclick="playMenu()">Choose game</button>')
+ let course=box.querySelector('.course'),bar=course.querySelector('.barrier'),runner=course.querySelector('svg'),button=box.querySelector('#jump'),label=box.querySelector('p'),score=0,active=false,last=0,x=100,air=-1,finished=false
+ function run(now){
+ if(!active||!course.isConnected||!box.open)return
+ let dt=Math.min(50,now-last);last=now
+ x-=dt*.038
+ if(air>=0){air+=dt;if(air>=1200)air=-1}
+ let height=air<0?0:Math.sin(air*Math.PI/1200)*96
+ runner.style.bottom=19+height+'px';bar.style.left=x+'%'
+ if(x<=37&&air<0&&x>23)label.textContent='Jump now!'
+ if(x<=23&&x>=14&&height<27){
+ active=false;button.textContent='Retry hurdle';label.textContent='Oops! Try this hurdle again.';return
+ }
+ if(x<5){
+ score++;box.querySelector('#score').textContent=score+' / 5 cleared'
+ if(score===5){
+ finished=true;active=false;reward(1,1,'Five clear jumps! +1 ★');label.textContent='All five cleared! +1 ★';button.textContent='Play again';return
+ }
+ x=100;label.textContent='Nice! Watch for the next one.'
+ }
+ requestAnimationFrame(run)
+ }
+ button.onclick=()=>{
+ if(finished){hurdles();return}
+ if(!active){active=true;x=100;air=-1;last=performance.now();button.textContent='Jump!';label.textContent='Wait for green…';requestAnimationFrame(run)}
+ else if(air<0){air=0;label.textContent='Up and over!'}
+ }
+}
+const dictionary=[["🐶","dog","狗"],["🐱","cat","猫"],["🐦","bird","鸟"],["🐟","fish","鱼"],["🌳","tree","树"],["📖","book","书"],["🚗","car","汽车"],["☀️","sun","太阳"],["🌙","moon","月亮"],["🔥","fire","火焰"],["🌼","flower","花"],["🦉","owl","猫头鹰"],["🍎","apple","苹果"],["🍞","bread","面包"],["🐒","monkey","猴子"],["🐰","rabbit","兔子"],["🐢","turtle","乌龟"],["🍌","banana","香蕉"],["✏️","pencil","铅笔"],["☂️","umbrella","伞"],["😢","cry","哭"],["🦵","leg","腿"],["🐷","pig","猪"],["🥚","egg","蛋"],["🥧","pie","派"],["🍵","tea","茶"],["🌫️","fog","雾"],["🖊️","pen","笔"],["🛏️","bed","床"],["🔟","ten","十"],["🥕","carrot","胡萝卜"],["🐘","elephant","大象"],["🦘","kangaroo","袋鼠"],["🦖","dinosaur","恐龙"],["😎","cool","酷"],["🕳️","hole","洞"],["🦶","foot","脚"],["🐺","wolf","狼"],["🦌","deer","鹿"],["🐻","bear","熊"],["🕊️","dove","鸽"],["🦀","crab","蟹"],["🍐","pear","梨"],["🥣","bowl","碗"],["🧂","salt","盐"],["🚢","ship","船"],["🪢","knot","结"],["🥁","drum","鼓"],["🚪","door","门"],["➕","plus","加"],["🦒","giraffe","长颈鹿"],["🚲","bicycle","自行车"],["🦋","butterfly","蝴蝶"],["🍍","pineapple","菠萝"],["✈️","aeroplane","飞机"],["😊","shy","害羞"],["🤗","hug","拥抱"],["😔","sad","难过"],["🥵","hot","很热"],["👂","ear","耳朵"],["👦","boy","男孩"],["👨","man","男人"],["🙇‍♂️","bow","鞠躬"],["🏃","run","跑步"],["🦊","fox","狐狸"],["🐮","cow","奶牛"],["🐏","ram","公羊"],["🦇","bat","蝙蝠"],["🐜","ant","蚂蚁"],["🪰","fly","苍蝇"],["🧊","ice","冰块"],["🛖","hut","小屋"],["🚌","bus","巴士"],["🔑","key","钥匙"],["🐶🧑‍⚕️","vet","兽医"],["🤏","pinch","捏"],["🧠","brain","脑"],["🫁","lungs","肺"],["👄","mouth","嘴"],["🐴","horse","马"],["🦅","eagle","鹰"],["🐍","snake","蛇"],["🍑","peach","桃"],["🫘","beans","豆"],["🍬","candy","糖"],["🧱","brick","砖"],["☁️","cloud","云"],["➖","minus","减"],["🍉","watermelon","西瓜"],["🍓","strawberry","草莓"],["🪥","toothbrush","牙刷"],["😉","wink","眨眼"],["🫣","peek","偷看"],["😷","mask","口罩"],["🤕","hurt","受伤"],["🤢","sick","恶心"],["🥶","cold","很冷"],["👋","wave","挥手"],["👌","okay","好的"],["👏","clap","鼓掌"],["👃","nose","鼻子"],["🦴","bone","骨头"],["👀","eyes","双眼"],["👶","baby","婴儿"],["👧","girl","女孩"],["🧑‍🍳","cook","厨师"],["👰","veil","头纱"],["🚶","walk","走路"],["🏄","surf","冲浪"],["🏊","swim","游泳"],["🦁","lion","狮子"],["🐗","boar","野猪"],["🐐","goat","山羊"],["🦆","duck","鸭子"],["🦢","swan","天鹅"],["🐸","frog","青蛙"],["🦭","seal","海豹"],["🪱","worm","蠕虫"],["🌹","rose","玫瑰"],["🌿","herb","药草"],["🍲","stew","炖菜"],["🍚","rice","米饭"],["🥛","milk","牛奶"],["🪨","rock","岩石"],["🪵","wood","木头"],["🏦","bank","银行"],["⛺","tent","帐篷"],["🚕","taxi","德士"],["🛬","land","降落"],["💺","seat","座位"],["⭐","star","星星"],["🌧️","rain","下雨"],["🌨️","snow","下雪"],["🛷","sled","雪橇"],["🪁","kite","风筝"],["🧶","yarn","毛线"],["🧥","coat","外套"],["🥻","sari","纱丽"],["💍","ring","戒指"],["🔇","mute","静音"],["🔊","loud","大声"],["🔔","bell","铃铛"],["🪙","coin","硬币"],["⚙️","gear","齿轮"],["🔗","link","链接"],["🪝","hook","挂钩"],["🛋️","sofa","沙发"],["🧼","soap","肥皂"],["✅","tick","勾号"],["🦡","badger","獾"],["🐉","dragon","龙"],["🦐","shrimp","虾"],["🌉","bridge","桥"],["⚓","anchor","锚"],["🎫","ticket","票"],["🧵","thread","线"],["🪣","bucket","桶"],["➗","divide","除"],["🌻","sunflower","向日葵"],["🚑","ambulance","救护车"],["🧝","elf","小精灵"],["🥘","pan","平底锅"],["😀","happy","开心"],["🙂","smile","微笑"],["😇","angel","天使"],["🥰","loved","被爱"],["😋","yummy","好吃"],["🤫","quiet","安静"],["🤔","think","思考"],["🤒","fever","发烧"],["🤮","vomit","呕吐"],["😠","angry","生气"],["🤡","clown","小丑"],["✍️","write","写字"],["🦷","tooth","牙齿"],["🧒","child","儿童"],["👩","woman","女人"],["🤷‍♀️","shrug","耸肩"],["🧑‍⚖️","judge","法官"],["💂","guard","卫兵"],["🥷","ninja","忍者"],["🧚","fairy","精灵"],["🧍","stand","站立"],["🧎","kneel","跪下"],["💃","dance","跳舞"],["🧗","climb","攀爬"],["🗣️","speak","说话"],["🐯","tiger","老虎"],["🦓","zebra","斑马"],["🐑","sheep","绵羊"],["🐭","mouse","老鼠"],["🐨","koala","考拉"],["🐼","panda","熊猫"],["🦥","sloth","树懒"],["🦦","otter","水獭"],["🦨","skunk","臭鼬"],["🐥","chick","小鸡"],["🐳","whale","鲸鱼"],["🦈","shark","鲨鱼"],["🐚","shell","贝壳"],["🪸","coral","珊瑚"],["🦑","squid","鱿鱼"],["🐌","snail","蜗牛"],["🪷","lotus","莲花"],["🍈","melon","甜瓜"],["🍋","lemon","柠檬"],["🥭","mango","芒果"],["🫒","olive","橄榄"],["🧅","onion","洋葱"],["🥓","bacon","培根"],["🍕","pizza","披萨"],["🍣","sushi","寿司"],["🍡","dango","团子"],["🥤","straw","吸管"],["🥄","spoon","勺子"],["🌏","Earth","地球"],["🏖️","beach","沙滩"],["🏠","house","房子"],["🏨","hotel","酒店"],["🌃","night","夜晚"],["🛝","slide","滑梯"],["🛞","wheel","车轮"],["⛴️","ferry","渡轮"],["⌚","watch","手表"],["☄️","comet","彗星"],["🧣","scarf","围巾"],["🧦","socks","袜子"],["👛","purse","钱包"],["👑","crown","皇冠"],["🎹","piano","钢琴"],["🏷️","label","标签"],["🗜️","clamp","夹钳"],["🪑","chair","椅子"],["🧹","broom","扫帚"],["❌","cross","叉号"],["🐔","chicken","鸡"],["1️⃣","one","一"],["2️⃣","two","二"],["6️⃣","six","六"],["🚁","helicopter","直升机"],["🥱","yawn","打哈欠"],["🦤","dodo","渡渡鸟"],["🥝","kiwi","奇异果"],["📝","memo","备忘录"],["🫡","salute","敬礼"],["😑","silent","沉默"],["🤠","cowboy","牛仔"],["😨","scared","害怕"],["🤳","selfie","自拍"],["💪","muscle","肌肉"],["👅","tongue","舌头"],["🧑‍⚕️","doctor","医生"],["🧑‍🌾","farmer","农民"],["🧑‍🎤","singer","歌手"],["🤴","prince","王子"],["🧙","wizard","巫师"],["⛷️","skiing","滑雪"],["🤹","juggle","杂耍"],["👪","family","家庭"],["🦫","beaver","海狸"],["🦃","turkey","火鸡"],["🦜","parrot","鹦鹉"],["🦎","lizard","蜥蜴"],["🦪","oyster","牡蛎"],["🪲","beetle","甲虫"],["🕷️","spider","蜘蛛"],["🍇","grapes","葡萄"],["🍊","orange","橙子"],["🍅","tomato","番茄"],["🥔","potato","土豆"],["🧄","garlic","大蒜"],["🧈","butter","黄油"],["🫖","teapot","茶壶"],["🏜️","desert","沙漠"],["🏝️","island","岛屿"],["🏫","school","学校"],["🏰","castle","城堡"],["⛪","church","教堂"],["🌇","sunset","日落"],["🚀","rocket","火箭"],["🏆","trophy","奖杯"],["🎾","tennis","网球"],["🎯","target","靶子"],["🧤","gloves","手套"],["👘","kimono","和服"],["🩳","shorts","短裤"],["🎸","guitar","吉他"],["🧮","abacus","算盘"],["📷","camera","相机"],["🕯️","candle","蜡烛"],["📜","scroll","卷轴"],["🖍️","crayon","蜡笔"],["🔨","hammer","锤子"],["🛡️","shield","盾牌"],["🔧","wrench","扳手"],["⛓️","chains","链条"],["🧲","magnet","磁铁"],["🪜","ladder","梯子"],["🩼","crutch","拐杖"],["🪞","mirror","镜子"],["🪟","window","窗户"],["🚽","toilet","马桶"],["🚿","shower","淋浴"],["🧺","basket","篮子"],["🧽","sponge","海绵"],["🟰","equals","等于"],["⛰️","mountain","山"],["✖️","multiply","乘"],["4️⃣","four","四"],["5️⃣","five","五"],["9️⃣","nine","九"],["🤤","drool","流口水"],["👽","alien","外星人"],["🤖","robot","机器人"],["🧑‍✈️","pilot","飞行员"],["🦬","bison","大野牛"],["🦙","llama","美洲驼"],["🌷","tulip","郁金香"],["🥯","bagel","面包圈"],["🚛","lorry","大卡车"],["🛶","canoe","独木舟"],["🪀","yo-yo","悠悠球"],["👖","jeans","牛仔裤"],["👗","dress","连衣裙"],["📻","radio","收音机"],["🪕","banjo","班卓琴"],["🔦","torch","手电筒"],["🩻","x-ray","X射线"],["😅","nervous","紧张"],["🤩","excited","兴奋"],["😟","worried","担心"],["💭","thought","想法"],["✌️","victory","胜利"],["🧑‍🎓","student","学生"],["🧑‍🏫","teacher","老师"],["💇","haircut","理发"],["🤺","fencing","击剑"],["🦝","raccoon","浣熊"],["🐆","leopard","豹子"],["🦣","mammoth","猛犸"],["🐹","hamster","仓鼠"],["🐓","rooster","公鸡"],["🐧","penguin","企鹅"],["🪶","feather","羽毛"],["🦚","peacock","孔雀"],["🐬","dolphin","海豚"],["🐙","octopus","章鱼"],["🦞","lobster","龙虾"],["🦗","cricket","蟋蟀"],["🦠","microbe","细菌"],["💐","bouquet","花束"],["🥥","coconut","椰子"],["🥜","peanuts","花生"],["🌭","hot dog","热狗"],["🍳","cooking","煎蛋"],["🍜","noodles","面条"],["🍪","biscuit","饼干"],["🍮","pudding","布丁"],["🌋","volcano","火山"],["🏕️","camping","露营"],["🏭","factory","工厂"],["🚉","station","车站"],["🚐","minibus","小巴"],["🌩️","thunder","打雷"],["🌈","rainbow","彩虹"],["☃️","snowman","雪人"],["💧","droplet","水滴"],["🎈","balloon","气球"],["🖼️","picture","图画"],["👓","glasses","眼镜"],["👔","necktie","领带"],["🎩","top hat","礼帽"],["🎺","trumpet","小号"],["🔋","battery","电池"],["🧾","receipt","收据"],["📦","package","包裹"],["📮","postbox","邮筒"],["📌","pushpin","图钉"],["🛁","bathtub","浴缸"],["🫧","bubbles","气泡"],["⚠️","warning","警告"],["🅿️","parking","停车"],["🦷🧑‍⚕️","dentist","牙医"],["3️⃣","three","三"],["7️⃣","seven","七"],["8️⃣","eight","八"],["🏌️","golf","高尔夫球"],["🚊","tram","路面电车"],["😴","asleep","睡着了"],["🤧","sneeze","打喷嚏"],["🧑‍🎨","artist","艺术家"],["🐩","poodle","贵宾犬"],["🌵","cactus","仙人掌"],["🧇","waffle","华夫饼"],["🕌","mosque","清真寺"],["🎪","circus","马戏团"],["🎀","ribbon","蝴蝶结"],["🎻","violin","小提琴"],["🥸","disguise","伪装"],["🧑‍🔧","mechanic","技工"],["👸","princess","公主"],["🤾","handball","手球"],["🧘","meditate","冥想"],["🛌","lie down","躺下"],["🦔","hedgehog","刺猬"],["🐡","blowfish","河豚"],["🐝","honeybee","蜜蜂"],["🦂","scorpion","蝎子"],["🦟","mosquito","蚊子"],["🌺","hibiscus","芙蓉"],["🌱","seedling","幼苗"],["🍄","mushroom","蘑菇"],["🍒","cherries","樱桃"],["🍆","eggplant","茄子"],["🥒","cucumber","黄瓜"],["🌰","chestnut","栗子"],["🥞","pancakes","烙饼"],["🥟","dumpling","饺子"],["🏥","hospital","医院"],["⛲","fountain","喷泉"],["🚝","monorail","单轨"],["⛵","sailboat","帆船"],["🛫","take off","起飞"],["🌑","new moon","朔月"],["✨","sparkles","闪亮"],["⚽","football","足球"],["⚾","baseball","棒球"],["🥅","goal net","球门"],["🎲","game die","骰子"],["⌨️","keyboard","键盘"],["🔖","bookmark","书签"],["✉️","envelope","信封"],["📅","calendar","日历"],["✂️","scissors","剪刀"],["🛗","elevator","电梯"],["♟️","chess pawn","兵"],["🌾🚜","farm","农场"],["🚙","SUV","运动型汽车"],["💤","snoring","打呼噜"],["🧜","mermaid","美人鱼"],["🦍","gorilla","大猩猩"],["🦄","unicorn","独角兽"],["🥑","avocado","牛油果"],["🍿","popcorn","爆米花"],["🏺","amphora","双耳瓶"],["🧭","compass","指南针"],["🏟️","stadium","体育馆"],["🚜","tractor","拖拉机"],["🧳","luggage","行李箱"],["🌪️","tornado","龙卷风"],["🎳","bowling","保龄球"],["🎨","palette","调色板"],["🥽","goggles","护目镜"],["👕","T-shirt","T恤衫"],["👜","handbag","手提包"],["🖨️","printer","打印机"],["🧰","toolbox","工具箱"],["🪧","placard","标语牌"],["🥳","celebrate","庆祝"],["😲","surprised","惊讶"],["❤️","red heart","红心"],["🤝","handshake","握手"],["🕵️","detective","侦探"],["🤼","wrestling","摔跤"],["🐊","crocodile","鳄鱼"],["🪳","cockroach","蟑螂"],["🍔","hamburger","汉堡"],["🍱","bento box","盒饭"],["🍙","rice ball","饭团"],["🍥","fish cake","鱼饼"],["🥮","moon cake","月饼"],["🍯","honey pot","蜂蜜"],["🚤","speedboat","快艇"],["🚠","cable car","缆车"],["🛰️","satellite","卫星"],["⌛","hourglass","沙漏"],["⏱️","stopwatch","秒表"],["🌕","full moon","满月"],["🌌","milky way","银河"],["⚡","lightning","闪电"],["❄️","snowflake","雪花"],["🎆","fireworks","焰火"],["⛸️","ice skate","滑冰"],["💎","gem stone","宝石"],["🎧","headphone","耳机"],["🪘","long drum","长鼓"],["☎️","telephone","电话"],["📰","newspaper","报纸"],["💰","money bag","钱袋"],["🧪","test tube","试管"],["🐈‍⬛","black cat","黑猫"],["🌮","taco","墨西哥卷饼"],["🫕","fondue","奶酪火锅"],["📧","e-mail","电子邮件"],["🔒","locked","合上的锁"],["👆","point up","向上指"],["🐽","pig nose","猪鼻子"],["🐿️","chipmunk","花栗鼠"],["🦩","flamingo","火烈鸟"],["☘️","shamrock","三叶草"],["🥦","broccoli","西兰花"],["🥪","sandwich","三明治"],["🍩","doughnut","甜甜圈"],["🍭","lollipop","棒棒糖"],["🛢️","oil drum","石油桶"],["🎇","sparkler","仙女棒"],["🥼","lab coat","白大褂"],["📓","notebook","笔记本"],["🚻","restroom","卫生间"],["♾️","infinity","无穷大"],["🔺","triangle","三角形"],["🤥","tell a lie","说谎"],["💙","blue heart","蓝心"],["🚣","row a boat","划船"],["🤽","water polo","水球"],["👣","footprints","脚印"],["🦏","rhinoceros","犀牛"],["🐾","paw prints","爪印"],["🍁","maple leaf","枫叶"],["🍧","shaved ice","刨冰"],["🥢","chopsticks","筷子"],["🚓","police car","警车"],["🏎️","racing car","赛车"],["🦽","wheelchair","轮椅"],["🛹","skateboard","滑板"],["🌊","water wave","浪花"],["🎐","wind chime","风铃"],["🧧","red packet","红包"],["🥇","gold medal","金牌"],["🏀","basketball","篮球"],["🏐","volleyball","排球"],["🏒","ice hockey","冰球"],["🪄","magic wand","魔棒"],["🕶️","sunglasses","墨镜"],["🎒","school bag","书包"],["👞","man’s shoe","男鞋"],["💡","light bulb","灯泡"],["🖌️","paintbrush","画笔"],["🦯","white cane","盲杖"],["🚫","prohibited","禁止"],["🌲🌲🌲","forest","森林"],["🥨","pretzel","椒盐卷饼"],["🧆","falafel","炸豆丸子"],["🧁","cupcake","纸杯蛋糕"],["🪠","plunger","马桶吸盘"],["🧑‍🔬","scientist","科学家"],["🧑‍🚀","astronaut","宇航员"],["🤸","cartwheel","侧手翻"],["🦮","guide dog","导盲犬"],["🌴","palm tree","棕榈树"],["🫓","flatbread","扁面包"],["🍦","ice cream","冰淇淋"],["🛟","ring buoy","救生圈"],["🪂","parachute","降落伞"],["🏓","ping pong","乒乓球"],["🏸","badminton","羽毛球"],["📣","megaphone","扩音器"],["🪗","accordion","手风琴"],["📊","bar chart","条形图"],["📋","clipboard","剪贴板"],["📎","paperclip","回形针"],["🪃","boomerang","回旋镖"],["🔭","telescope","望远镜"],["💚","green heart","绿心"],["🤎","brown heart","棕心"],["🖤","black heart","黑心"],["🤍","white heart","白心"],["👴","grandfather","爷爷"],["👵","grandmother","奶奶"],["🛀","take a bath","泡澡"],["🐞","lady beetle","瓢虫"],["🍂","fallen leaf","落叶"],["🪺","bird’s nest","鸟巢"],["🫐","blueberries","蓝莓"],["🌽","ear of corn","玉米"],["🥩","cut of meat","肉块"],["🍼","baby bottle","奶瓶"],["🏤","post office","邮局"],["🥏","flying disc","飞盘"],["🪩","mirror ball","镜球"],["🐝🏠","beehive","蜂巢"],["⏰🌅","wake up","起床"],["🫔","tamale","墨西哥粽子"],["💻","laptop","笔记本电脑"],["🥖","baguette","法棍面包"],["🚏","bus stop","公交车站"],["🛣️","motorway","高速公路"],["🔓","unlocked","打开的锁"],["⛔","no entry","禁止通行"],["⬆️","up arrow","向上箭头"],["📕","red book","红色的书"],["👈","point left","向左指"],["👇","point down","向下指"],["🧑‍💻","programmer","程序员"],["🐻‍❄️","polar bear","北极熊"],["🕸️","spider web","蜘蛛网"],["🌶️","hot pepper","红辣椒"],["🍛","curry rice","咖喱饭"],["🏍️","motorcycle","摩托车"],["🧸","teddy bear","泰迪熊"],["🧢","billed cap","鸭舌帽"],["🎤","microphone","麦克风"],["📺","television","电视机"],["🔬","microscope","显微镜"],["🔴","red circle","红色圆"],["🧑‍🍳🍳","fry an egg","煎鸡蛋"],["🧡","orange heart","橙心"],["💛","yellow heart","黄心"],["💜","purple heart","紫心"],["🏇","horse racing","赛马"],["🏋️","lift weights","举重"],["🦛","hippopotamus","河马"],["🧀","cheese wedge","芝士"],["🍖","meat on bone","排骨"],["🍟","french fries","薯条"],["🍘","rice cracker","米饼"],["☕","hot beverage","热饮"],["🚧","construction","施工"],["🎁","wrapped gift","礼物"],["🥈","silver medal","银牌"],["🥉","bronze medal","铜牌"],["🏏","cricket game","板球"],["🧩","puzzle piece","拼图"],["👟","running shoe","跑鞋"],["👢","woman’s boot","女靴"],["🎵","musical note","音符"],["📱","mobile phone","手机"],["💿","optical disk","光盘"],["🍞🏪","bakery","面包店"],["🧊🍵","iced tea","冰茶"],["🥛🍵","milk tea","奶茶"],["🐶🏠","doghouse","狗屋"],["📚🏪","bookshop","书店"],["🥚🐣🐥","hatching","孵化"],["🌧️🧥","raincoat","雨衣"],["👍","thumbs up","拇指向上"],["🦸","superhero","超级英雄"],["🦧","orangutan","红毛猩猩"],["🥐","croissant","羊角面包"],["🍝","spaghetti","意大利面"],["🍰","shortcake","水果蛋糕"],["🗺️","world map","世界地图"],["🕍","synagogue","犹太教堂"],["🛑","stop sign","停止标志"],["🎷","saxophone","萨克斯管"],["📘","blue book","蓝色的书"],["🙃","upside-down","倒过来"],["✋","raised hand","举起手"],["👉","point right","向右指"],["🦻","hearing aid","助听器"],["🧑‍🚒","firefighter","消防员"],["🐛","caterpillar","毛毛虫"],["🍏","green apple","青苹果"],["🫑","bell pepper","灯笼椒"],["🗼","Tokyo tower","东京塔"],["💈","barber pole","理发店"],["🚒","fire engine","消防车"],["⛽","petrol pump","加油机"],["🌡️","thermometer","温度计"],["🥾","hiking boot","登山鞋"],["💳","credit card","信用卡"],["📁","file folder","文件夹"],["🗑️","wastebasket","垃圾桶"],["🪛","screwdriver","螺丝刀"],["🩺","stethoscope","听诊器"],["🔵","blue circle","蓝色圆"],["🫶","heart gesture","比心"],["⛹️","bounce a ball","拍球"],["🐃","water buffalo","水牛"],["🌾","sheaf of rice","稻子"],["🏘️","neighbourhood","社区"],["⛩️","shinto shrine","神社"],["🛤️","railway track","铁轨"],["🛸","flying saucer","飞碟"],["🌠","shooting star","流星"],["🧻","roll of paper","卷纸"],["❓","question mark","问号"],["📚🏠","library","图书馆"],["☀️👒","sun hat","遮阳帽"],["🐟🥣","fish soup","鱼汤"],["🍐🌳","pear tree","梨树"],["🐦🏠","birdhouse","鸟屋"],["👟🏪","shoe shop","鞋店"],["🌧️☂️","rainy day","雨天"],["🕹️","joystick","游戏操控杆"],["🧋","bubble tea","珍珠奶茶"],["🚂","locomotive","蒸汽火车"],["🎮","video game","游戏手柄"],["🧷","safety pin","安全别针"],["⬇️","down arrow","向下箭头"],["⬅️","left arrow","向左箭头"],["🟥","red square","红色方块"],["📗","green book","绿色的书"],["🍤","fried shrimp","天妇罗"],["🧃","beverage box","饮料盒"],["🎡","ferris wheel","摩天轮"],["🛻","pickup truck","皮卡车"],["🛴","kick scooter","滑板车"],["🛼","roller skate","溜冰鞋"],["⛈️","thunderstorm","雷阵雨"],["🏑","field hockey","曲棍球"],["🎣","fishing pole","钓鱼竿"],["📹","video camera","摄像机"],["🟢","green circle","绿色圆"],["🟤","brown circle","棕色圆"],["⚫","black circle","黑色圆"],["⚪","white circle","白色圆"],["💦","sweat droplets","汗滴"],["🧑‍🏭","factory worker","工人"],["👮","police officer","警察"],["🌸","cherry blossom","樱花"],["🌲","evergreen tree","松树"],["🍴","fork and knife","刀叉"],["🚚","delivery truck","货车"],["🚡","aerial tramway","索道"],["📏","straight ruler","直尺"],["🥚🍚","egg rice","鸡蛋饭"],["🐾🏪","pet shop","宠物店"],["🧸🏪","toy shop","玩具店"],["🌳🏠","tree house","树屋"],["🏫🚌","school bus","校车"],["🌧️👢","rain boots","雨靴"],["🏖️🏰","sandcastle","沙堡"],["👎","thumbs down","拇指向下"],["🎅","Santa Claus","圣诞老人"],["🥬","leafy green","绿叶蔬菜"],["🥗","green salad","绿色沙拉"],["🥫","canned food","罐头食品"],["🤿","diving mask","潜水面罩"],["🦺","safety vest","安全背心"],["🪫","low battery","电量不足"],["➡️","right arrow","向右箭头"],["▶️","play button","播放按钮"],["⏹️","stop button","停止按钮"],["🟦","blue square","蓝色方块"],["📙","orange book","橙色的书"],["🐠","tropical fish","热带鱼"],["🍫","chocolate bar","巧克力"],["🚦","traffic light","红绿灯"],["🪡","sewing needle","缝合针"],["🛍️","shopping bags","购物袋"],["🎬","clapper board","场记板"],["📍","round pushpin","圆图钉"],["🏹","bow and arrow","弓和箭"],["🪚","carpentry saw","木工锯"],["🧴","lotion bottle","乳液瓶"],["🛒","shopping cart","购物车"],["🚰","potable water","饮用水"],["🟠","orange circle","橙色圆"],["🟡","yellow circle","黄色圆"],["🟣","purple circle","紫色圆"],["🙋‍♂️","raise your hand","举手"],["🍋🍵","lemon tea","柠檬茶"],["🍎🥧","apple pie","苹果派"],["🍑🥧","peach pie","桃子派"],["🌽🥣","corn soup","玉米汤"],["🍊🌳","orange tree","橙树"],["💐🏪","flower shop","花店"],["📖👀","read a book","看书"],["🎤🎶","sing a song","唱歌"],["🛏️💤","go to sleep","睡觉"],["🏂","snowboarding","单板滑雪"],["🪴","potted plant","盆栽植物"],["🛕","hindu temple","印度寺庙"],["🎉","party popper","拉炮彩带"],["🥊","boxing glove","拳击手套"],["🩴","thong sandal","夹趾凉鞋"],["🩰","ballet shoes","芭蕾舞鞋"],["⏸️","pause button","暂停按钮"],["🟩","green square","绿色方块"],["🟫","brown square","棕色方块"],["⬛","black square","黑色方块"],["⬜","white square","白色方块"],["🔷","blue diamond","蓝色菱形"],["🎢","roller coaster","过山车"],["🎃","jack-o-lantern","南瓜灯"],["🎄","Christmas tree","圣诞树"],["🎓","graduation cap","毕业帽"],["📚","stack of books","一摞书"],["🤭","cover your mouth","捂嘴"],["🏬","department store","商场"],["🍒🥧","cherry pie","樱桃派"],["🍎🌳","apple tree","苹果树"],["🍋🌳","lemon tree","柠檬树"],["🥭🌳","mango tree","芒果树"],["❄️👢","snow boots","雪地靴"],["🪁🌬️","fly a kite","放风筝"],["🌯","burrito","墨西哥玉米煎饼"],["🍊🧃","orange juice","橙汁"],["🥥🥛","coconut milk","椰奶"],["🐔🍚","chicken rice","鸡饭"],["🐟🍜","fish noodles","鱼面"],["⚽🥅","score a goal","进球"],["🚶🐕","walk the dog","遛狗"],["🌃⭐","starry night","星空"],["🎥","film camera","电影摄影机"],["🚳","no bicycles","禁止自行车"],["🥀","wilted flower","枯萎的花"],["🎂","birthday cake","生日蛋糕"],["🏞️","national park","国家公园"],["🪐","ringed planet","有环行星"],["⛅","partly cloudy","局部多云"],["🎭","theatre masks","戏剧面具"],["🔌","electric plug","电源插头"],["📉","falling graph","下降图表"],["↖️","up-left arrow","左上箭头"],["↕️","up-down arrow","上下箭头"],["🔁","repeat button","重复按钮"],["⏺️","record button","录制按钮"],["🟧","orange square","橙色方块"],["🟨","yellow square","黄色方块"],["🟪","purple square","紫色方块"],["🏢","office building","办公楼"],["🚩","triangular flag","三角旗"],["🏡","house with garden","别墅"],["🚇","underground train","地铁"],["⏰","alarm clock","闹钟"],["🕐","one o’clock","一点"],["🕑","two o’clock","两点"],["🕕","six o’clock","六点"],["🕙","ten o’clock","十点"],["🚀🌙","moon trip","月球之旅"],["🍎🧃","apple juice","苹果汁"],["🍇🧃","grape juice","葡萄汁"],["🥭🧃","mango juice","芒果汁"],["🍅🥣","tomato soup","番茄汤"],["🐶🐱","dog and cat","狗和猫"],["🕳️🐇","rabbit hole","兔子洞"],["🍤🍜","prawn noodles","虾面"],["🌷🌻🌹","flower garden","花园"],["✉️📮","post a letter","寄信"],["🌟","glowing star","闪亮的星星"],["⛳","flag in hole","高尔夫球洞"],["🔩","nut and bolt","螺母和螺栓"],["📶","antenna bars","信号强度条"],["💬","speech balloon","话语气泡"],["🚴","ride a bicycle","骑自行车"],["🐫","two-hump camel","双峰骆驼"],["🐣","hatching chick","小鸡破壳"],["🥠","fortune cookie","幸运饼干"],["🎠","carousel horse","旋转木马"],["👡","woman’s sandal","女式凉鞋"],["🖱️","computer mouse","电脑鼠标"],["↗️","up-right arrow","右上箭头"],["🔶","orange diamond","橙色菱形"],["🍀","four leaf clover","四叶草"],["🚨","police car light","警车灯"],["👠","high-heeled shoe","高跟鞋"],["🔍","magnifying glass","放大镜"],["📐","triangular ruler","三角尺"],["🩹","adhesive bandage","创可贴"],["❗","exclamation mark","感叹号"],["🕜","one-thirty","一点半"],["🕝","two-thirty","两点半"],["🕡","six-thirty","六点半"],["🕥","ten-thirty","十点半"],["🕓","four o’clock","四点"],["🕔","five o’clock","五点"],["🕘","nine o’clock","九点"],["🍋🍰","lemon cake","柠檬蛋糕"],["🧀🍰","cheesecake","芝士蛋糕"],["🥥🌴","coconut tree","椰子树"],["👴👵","grandparents","祖父母"],["🐱🐟","cat and fish","猫和鱼"],["🏫👕","school uniform","校服"],["🏔️⛰️🏔️","mountain range","山脉"],["🐟🐟🐟","school of fish","鱼群"],["🐑🐑🐑","flock of sheep","羊群"],["🐦🐦🐦","flock of birds","鸟群"],["✍️✉️","write a letter","写信"],["🛒🥦","buy vegetables","买菜"],["🛵","motor scooter","小型摩托车"],["🛺","auto rickshaw","三轮摩托车"],["🎊","confetti ball","五彩纸屑球"],["🙈","cover your eyes","捂住眼睛"],["🙉","cover your ears","捂住耳朵"],["🚵","mountain biking","骑山地车"],["🫂","friends hugging","朋友拥抱"],["🐎","galloping horse","奔跑的马"],["↙️","down-left arrow","左下箭头"],["🔠","capital letters","大写字母"],["🥙","stuffed flatbread","夹心饼"],["🏪","convenience store","便利店"],["🏮","red paper lantern","红灯笼"],["🧯","fire extinguisher","灭火器"],["⏲️","timer clock","定时器"],["🕟","four-thirty","四点半"],["🕠","five-thirty","五点半"],["🕤","nine-thirty","九点半"],["🕒","three o’clock","三点"],["🕖","seven o’clock","七点"],["🕗","eight o’clock","八点"],["🍌🥛","banana milk","香蕉牛奶"],["🐟🍔","fish burger","鱼肉汉堡"],["🍎🥗","fruit salad","水果沙拉"],["🏖️🏠","beach house","海滨小屋"],["🚴⛰️","ride uphill","骑车上坡"],["🌊🏄","ride a wave","乘风破浪"],["🫐🥧","blueberry pie","蓝莓派"],["🍄🥣","mushroom soup","蘑菇汤"],["🐇🥕","feed a rabbit","喂兔子"],["👟👟","pair of shoes","一双鞋"],["🖊️📄","pen and paper","笔和纸"],["🧼👐","wash your hands","洗手"],["🖌️🖼️","paint a picture","画画"],["🚯","no littering","禁止乱扔垃圾"],["🏉","rugby football","英式橄榄球"],["🏁","chequered flag","黑白方格旗"],["🚄","high-speed train","高速列车"],["🖥️","desktop computer","台式电脑"],["↘️","down-right arrow","右下箭头"],["↔️","left-right arrow","左右箭头"],["♻️","recycling symbol","回收标志"],["🏔️","snow-capped mountain","雪山"],["🕞","three-thirty","三点半"],["🕢","seven-thirty","七点半"],["🕣","eight-thirty","八点半"],["🥕🧃","carrot juice","胡萝卜汁"],["🍌🍞","banana bread","香蕉面包"],["🧄🍞","garlic bread","蒜蓉面包"],["🧀🍔","cheeseburger","芝士汉堡"],["🔒🔑","lock and key","锁和钥匙"],["🚂🛤️","train tracks","火车轨道"],["🎂🎉","birthday party","生日会"],["🎹🎵","play the piano","弹钢琴"],["🕯️🔥","light a candle","点蜡烛"],["🪥🦷","brush your teeth","刷牙"],["🏚️","abandoned house","废弃的房子"],["✈️🧑‍✈️","aeroplane pilot","飞机驾驶员"],["🏗️","construction site","建筑工地"],["♿","wheelchair symbol","轮椅标识"],["🚸","children crossing","儿童过街"],["🚱","non-potable water","非饮用水"],["🪪","identification card","身份证"],["🥕🍰","carrot cake","胡萝卜蛋糕"],["🧶🧣","woollen scarf","羊毛围巾"],["🏃🏁","finish a race","跑到终点"],["🍍🧃","pineapple juice","菠萝汁"],["🎧🎵","listen to music","听音乐"],["🎸🎶","play the guitar","弹吉他"],["🐘🐘🐘","herd of elephants","象群"],["🚷","no pedestrians","禁止行人通行"],["🏛️","classical building","古典建筑"],["🥋","martial arts uniform","练武服"],["🕛","twelve o’clock","十二点"],["🕚","eleven o’clock","十一点"],["🥚🥪","egg sandwich","鸡蛋三明治"],["🌱🌳","growing tree","成长的小树"],["👦👧","boy and girl","男孩和女孩"],["🍦🏪","ice cream shop","冰淇淋店"],["🧶🧤","woollen gloves","羊毛手套"],["👨👩👧👦","family of four","四口之家"],["🍉🧃","watermelon juice","西瓜汁"],["🌱🪴","plant a seedling","种幼苗"],["🚌🚏","wait for the bus","等巴士"],["🗽","Statue of Liberty","自由女神像"],["👷","construction worker","建筑工人"],["⏩","fast-forward button","快进按钮"],["⏪","fast reverse button","快退按钮"],["😛","stick out your tongue","吐舌头"],["🕧","twelve-thirty","十二点半"],["🕦","eleven-thirty","十一点半"],["☀️🌙","day and night","白天和黑夜"],["💧🪴","water a plant","给植物浇水"],["🍓🥛","strawberry milk","草莓牛奶"],["🍓🍰","strawberry cake","草莓蛋糕"],["🐾🏥","animal hospital","动物医院"],["🧹🏠","sweep the house","打扫房子"],["👨👩👧","family of three","三口之家"],["🍃","blowing leaves","随风飘动的叶子"],["📵","no mobile phones","禁止使用手机"],["🦕","long-necked dinosaur","长颈恐龙"],["🦼","motorized wheelchair","电动轮椅"],["🔻","upside-down triangle","倒三角形"],["🍫🥛","chocolate milk","巧克力牛奶"],["🍫🍰","chocolate cake","巧克力蛋糕"],["🐦🪺","eggs in a nest","鸟巢里的蛋"],["🧧🏮","Chinese New Year","农历新年"],["🏖️🏐","beach volleyball","沙滩排球"],["📸🌸","photograph flowers","拍花朵"],["🍽️","fork and knife with plate","餐具"],["🧀🥪","cheese sandwich","芝士三明治"],["🥭🍦","mango ice cream","芒果冰淇淋"],["🎄🎁","Christmas present","圣诞礼物"],["🥮🌕","Mid-Autumn Festival","中秋节"],["🌄","sunrise over mountains","山顶日出"],["🧈🍿","buttered popcorn","奶油爆米花"],["🐭🧀","mouse and cheese","老鼠和芝士"],["🌧️🌈","rainbow after rain","雨后彩虹"],["🍫🍪","chocolate biscuit","巧克力饼干"],["🐰🐢","hare and tortoise","兔子和乌龟"],["🙊","monkey covering its mouth","猴子捂嘴"],["🏓🏆","table tennis trophy","乒乓球奖杯"],["🍓🍦","strawberry ice cream","草莓冰淇淋"],["🎓📜","graduation certificate","毕业证书"],["🍫🍦","chocolate ice cream","巧克力冰淇淋"],["🐒🍌","monkey with a banana","拿香蕉的猴子"],["🐩🎀","poodle with a bow","戴蝴蝶结的贵宾犬"],["☀️🌻","sunflower in the sun","阳光下的向日葵"],["🐛🦋","caterpillar and butterfly","毛毛虫和蝴蝶"]]
+function shuffle(list){
+ for(let i=list.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+ return list
+}
+const vocab=[dictionary.slice(0,300),dictionary.slice(300,650),dictionary.slice(650),dictionary]
+function study(age){
+ if(!age)return modal('<h2>Study time</h2><p>Choose your age</p>'+[5,6,7].map(a=>'<button onclick="study('+a+')">Age '+a+'</button>').join('')+'<button class="go" onclick="study(8)">All 1,000 pictures</button>')
+ modal('<h2>'+(age===8?'All ages':'Age '+age)+' · Study</h2><p>'+vocab[age-5].length+' pictures per language</p>'+['🔢 Maths','🔤 English words','🀄 中文词语'].map((s,i)=>age===8&&!i?'':'<button onclick="quiz('+age+','+i+')">'+s+'</button>').join('')+'<button onclick="study()">Change age</button>')
+}
+function wordRound(age,topic){
+ const pool=vocab[age-5],key=age+'-'+topic
+ pet.decks??={}
+ let deck=pet.decks[key]
+ if(!deck?.length)deck=shuffle(pool.map((_,i)=>i))
+ let round=deck.splice(0,5).map(i=>pool[i])
+ pet.decks[key]=deck;save()
+ return round
+}
+function counting(equation){
+ const [x,sign,y]=equation.split(' '),a=Number(x),b=Number(y),minus=sign==='−'
+ const picture=shuffle(['🍎','⭐','🐟','🧁','🍓','🥕','🦋','🐥','🍊','🌼'])[0]
+ const group=(n,remove=0)=>'<div class="tokens">'+Array.from({length:n},(_,i)=>i>=n-remove?'<span class="gone">'+picture+'</span>':'<button aria-pressed="false" onclick="countOne(this)">'+picture+'</button>').join('')+'</div>'
+ return '<div class="abacus">'+group(a,minus?b:0)+(minus?'':'<b>+</b>'+group(b))+'<div id="tally" aria-live="polite">'+(minus?'Tap what’s left.':'Tap each picture to count.')+'</div></div>'
+}
+function countOne(b){
+ if(b.getAttribute('aria-pressed')==='true')return
+ b.setAttribute('aria-pressed','true')
+ const n=box.querySelectorAll('.tokens [aria-pressed=true]').length
+ b.dataset.n=n;box.querySelector('#tally').textContent='Counted '+n+' · Tap here to reset'
+ box.querySelector('#tally').onclick=()=>{box.querySelectorAll('.tokens button').forEach(x=>x.setAttribute('aria-pressed','false'));box.querySelector('#tally').textContent='Tap each picture to count.'}
+}
+function harvestAll(){
+ const field=box.querySelector('.plots'),now=Date.now()
+ if(!field||field.dataset.busy)return
+ let picks=[],gain=0
+ pet.plots.forEach((v,i)=>{
+ if(!v?.end||v.end>now)return
+ picks.push([i,v.i]);pet.basket[v.i]++;gain+=v.i+2;pet.plots[i]=null
+ })
+ if(!picks.length)return
+ pet.xp+=gain;save();home()
+ const count=picks.length
+ box.querySelector('[role=status]').textContent='Harvested '+count+' · +'+gain+' ★'
+ const snacks=box.querySelectorAll('.seeds')[1].children
+ pet.basket.forEach((q,i)=>{snacks[i].disabled=!q;snacks[i].innerHTML=crops[i]+'<br>× '+q+'<b>+'+points[i]+' ★</b>'})
+ field.dataset.busy='1';field.inert=true
+ box.querySelector('#collect').disabled=true
+ const tractor=document.createElement('div')
+ tractor.className='combine';tractor.setAttribute('aria-hidden','true')
+ tractor.innerHTML='<div class="driver">'+pal()+'</div><svg viewBox="0 0 150 88" stroke="#392e43" stroke-width="4" stroke-linejoin="round"><path fill="#ffb433" d="M6 16H65V63H17Z"/><path fill="#ffdc51" d="M13 28H94L110 58H20Z"/><path stroke="#eb753d" stroke-width="8" d="M15 38H86"/><path fill="#f48344" d="M91 49L116 57L143 39L148 65H95Z"/><path d="M115 50V72M127 47V72M140 44V72" stroke-width="5"/><circle cx="30" cy="65" r="14" fill="#51445e"/><circle cx="79" cy="60" r="23" fill="#51445e"/><circle cx="30" cy="65" r="6" fill="#ffdf6a"/><circle cx="79" cy="60" r="12" fill="#ffdf6a"/></svg>'
+ field.append(tractor)
+ const rows=[...new Set(picks.map(([i])=>Math.floor(i/5)))],duration=1050
+ const finish=()=>{tractor.remove();delete field.dataset.busy;field.inert=false;if(field.isConnected&&box.open)tick()}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
+ rows.forEach((row,r)=>{
+ const reverse=r%2===1
+ setTimeout(()=>{
+ if(!field.isConnected)return
+ tractor.style.top=(row*20+10)+'%'
+ tractor.animate([{left:reverse?'94%':'6%',transform:'translate(-50%,-54%) scaleX('+(reverse?-1:1)+')'},{left:reverse?'6%':'94%',transform:'translate(-50%,-54%) scaleX('+(reverse?-1:1)+')'}],{duration,fill:'forwards'})
+ },r*duration)
+ picks.filter(([i])=>Math.floor(i/5)===row).forEach(([i,c])=>{
+ setTimeout(()=>{
+ if(!field.isConnected)return
+ const tile=field.querySelectorAll('button')[i]
+ tile.innerHTML='<span class="picked">'+crops[c]+'</span>';tile.classList.remove('ready')
+ },r*duration+100+(reverse?4-i%5:i%5)*205)
+ })
+ })
+ setTimeout(finish,rows.length*duration+90)
+}
+function quiz(age,topic){
+ let words=topic?wordRound(age,topic):[],num=0,done=false,seen=new Set()
+ function ask(){
+ let answer,options,prompt
+ if(topic){
+ let item=words[num];prompt=item[0];answer=item[topic]
+ options=shuffle([answer,...shuffle(vocab[age-5].filter(w=>w!==item)).slice(0,Math.min(3,age-4)).map(w=>w[topic])])
+ }else{
+ let max=[5,10,20][age-5],rand=n=>1+Math.floor(Math.random()*n)
+ do{
+ let total=rand(max-1)+1,a=rand(total-1),minus=age>5&&num%2===1
+ prompt=minus?total+' − '+a:a+' + '+(total-a);answer=minus?total-a:total
+ }while(seen.has(prompt))
+ seen.add(prompt)
+ options=shuffle([answer,...shuffle(Array.from({length:max+1},(_,i)=>i).filter(n=>n!==answer)).slice(0,age-4)])
+ }
+ modal('<h2>'+['Maths','English','中文'][topic]+' · '+(num+1)+'/5</h2><div class="question">'+prompt+'</div>'+(topic?'':counting(prompt))+'<p role="status">'+['What is the answer?','Choose the matching word.','选出正确的词语。'][topic]+'</p><div class="choices" lang="'+(topic===2?'zh-Hans':'en')+'">'+options.map(o=>'<button>'+String(o).replaceAll('_',' ')+'</button>').join('')+'</div><button id="next" hidden>Next →</button><button onclick="study('+age+')">Topics</button>')
+ let buttons=box.querySelectorAll('.choices button')
+ buttons.forEach((b,i)=>b.onclick=()=>{
+ if(done||b.disabled)return
+ if(options[i]!==answer){b.disabled=true;box.querySelector('p').textContent=topic===2?'再试一次！':'Try again!';return}
+ buttons.forEach(btn=>btn.disabled=true);b.style.background='#a4edbd';b.style.color=ink;num++
+ if(topic){let row=words[num-1],hint=document.createElement('div');hint.textContent=row[1]+' · '+row[2];box.querySelector('.question').after(hint)}
+ let next=box.querySelector('#next');next.hidden=false;next.className='go'
+ if(num===5){done=true;reward(1,1,'Study star! +1 ★');box.querySelector('p').textContent='5 / 5 · Well done! +1 ★';next.textContent='Play again';next.onclick=()=>quiz(age,topic)}
+ else{box.querySelector('p').textContent=topic===2?'答对了！':'Correct!';next.onclick=ask}
+ })
+ }
+ ask()
+}
+function fetchGame(speed){
+ modal('<h2>Fetch · Speed '+speed+'</h2><div class="field">'+pal()+'<span>🎾</span></div><p id="result" role="status">Stop the arrow in the green ✓ zone!</p><div id="meter"><strong>✓</strong><i>▼</i></div><button class="go" id="throw">Throw!</button><button onclick="speeds()">Change speed</button><button onclick="playMenu()">Choose game</button>')
+ let meter=box.querySelector('#meter'),arrow=meter.querySelector('i'),btn=box.querySelector('#throw'),start=performance.now(),pos=0,done=false
+ function move(now){
+ if(done||!meter.isConnected||!box.open)return
+ pos=1-Math.abs(1-((now-start)/[0,2100,1400,850][speed]%2));arrow.style.left=100*pos+'%';requestAnimationFrame(move)
+ }
+ requestAnimationFrame(move)
+ btn.onclick=()=>{
+ if(done)return
+ done=true;let win=pos>=.35&&pos<=.65
+ box.querySelector('.field').classList.add(win?'win':'miss')
+ box.querySelector('#result').textContent=win?'Great catch! +'+speed+' ★':'Missed! Try the middle ✓ zone.'
+ if(win)reward(speed,1,'Great catch! +'+speed+' ★')
+ btn.textContent='Play again';btn.onclick=()=>fetchGame(speed)
+ }
+}
+function reward(x,j,msg){clearTimeout(timer);decay();pet.stats[j]=Math.min(100,pet.stats[j]+30);pet.xp+=x;save();home(msg)}
+function room(nap){
+ let bare=[-1,-1,-1,-1,-1,-1]
+ modal('<h2>'+(nap?'Bedtime':'Bubble bath')+'</h2><div class="room '+(nap?'bed':'bath')+'">'+(nap?'<div class="light">💡</div><div class="pillow"></div>':'<div class="foam">🫧 🫧 🫧</div>')+'<div class="awake">'+pal(pet,false,bare)+'</div>'+(nap?'<div class="doze">'+pal(pet,true,bare)+'</div><div class="paw"></div><div class="quilt">☾　 ✦　 ☾</div><div class="zzz">Z z z</div>':'<div class="tub">🫧　🦆　🫧</div>')+'</div><p role="status">'+(nap?'Pulling the light cord…':'Tap three times to wash!')+'</p><button class="go" id="finish">'+(nap?'Wake up':'🧽 Scrub')+'</button>')
+ box.querySelector('.room').style.setProperty('--fur','#'+pets[pet.type][3])
+ let scene=box.querySelector('.room'),btn=box.querySelector('#finish'),count=0
+ if(nap){btn.disabled=true;setTimeout(()=>{if(scene.isConnected&&box.open){btn.disabled=false;box.querySelector('p').textContent='Sweet dreams…'}},1650)}
+ btn.onclick=()=>{
+ if(!nap){count++;scene.querySelector('.foam').textContent='🫧 '.repeat(3+count*2);scene.querySelector('.awake').animate([{transform:'rotate(-10deg)'},{transform:'rotate(10deg)'},{transform:'none'}],350);if(count<3){btn.textContent=count===2?'🚿 Rinse':'🧽 Scrub again';return}}
+ box.close();reward(1,nap?3:2,nap?'Well rested! +1 ★':'Sparkling clean! +1 ★')
+ }
+}
+const dances=['Happy hop','Side shuffle','Twirl','Disco wiggle','Moonwalk','Star leap','Salsa slide','Bouncy twist','Backflip','Victory spin'],fees=dances.map((_,i)=>10*(i+1))
+function danceMenu(){
+ modal('<h2>Dance studio</h2><div class="disco">'+pal()+'</div><div role="status">'+rank(pet.xp).level+' / 100 · One move every 10 levels</div><div class="danceList">'+dances.map((d,i)=>'<button '+(rank(pet.xp).level<fees[i]?'disabled':'')+' onclick="dance('+i+')">'+d+' · '+(rank(pet.xp).level<fees[i]?'🔒 Lv. '+fees[i]:'▶')+'</button>').join('')+'</div>')
+}
+function dance(i){
+ if(rank(pet.xp).level<fees[i])return
+ let moves=[['translateY(-30px)','scale(1.1,.8)'],['translateX(-45px) rotate(-12deg)','translateX(45px) rotate(12deg)'],['rotateY(180deg)','rotateY(360deg)'],['rotate(-24deg) scale(1.1)','rotate(24deg) scale(.9)'],['translateX(48px) skew(-12deg)','translateX(-48px) skew(12deg)'],['translateY(-18px) rotate(15deg) scale(1.2)','rotate(-15deg) scale(.8)'],['translate(-35px,-15px) skew(14deg)','translate(35px,0) skew(-14deg)'],['rotateY(50deg) scaleX(1.3)','rotateY(-50deg) translateY(-25px)'],['translateY(-18px) rotate(-180deg)','rotate(-360deg)'],['scale(.7) rotate(160deg)','rotate(360deg) scale(1.15)']]
+ let node=box.querySelector('.disco svg')
+ node.getAnimations().forEach(a=>a.cancel())
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)node.animate(['none',...moves[i],i===2?'rotateY(360deg)':i===8?'rotate(-360deg)':i===9?'rotate(360deg)':'none'].map(transform=>({transform})),{duration:900,iterations:3})
+ reward(2,1,dances[i]+' +2 ★')
+ box.querySelector('[role=status]').textContent=dances[i]+' · +2 ★ · '+pet.xp+' ★ total'
+ box.querySelectorAll('button').forEach((b,j)=>{if(j<10&&rank(pet.xp).level>=fees[j]){b.disabled=false;b.textContent=dances[j]+' · ▶'}})
+}
+function farmAction(j,action,crop){
+ const tile=box.querySelectorAll('.plots button')[j]
+ const actor=document.createElement('span')
+ actor.className='actor '+action
+ actor.setAttribute('aria-hidden','true')
+ actor.innerHTML=pal()+
+ (action==='sow'?'<em>🫘</em><b></b>':action==='water'?'<em><svg viewBox="0 0 54 45"><path d="M11 17Q-3 10 5 30L14 33M13 13H36V26L51 12L53 18L35 38H13Z" fill="#55cbe5" stroke="#392e43" stroke-width="3"/></svg></em><b>💧</b><b>💧</b>':'<em>🧺</em><b>'+crops[crop]+'</b>')
+ tile.append(actor)
+ setTimeout(()=>actor.remove(),1550)
+}
+const crops=['🥕','🍓','🌽','🍉','🎃'],names=['Carrot','Berry','Corn','Melon','Pumpkin'],secs=[30,60,180,300,600],points=[3,5,9,14,22]
+let seed=0
+const duration=i=>secs[i]<60?secs[i]+'s':secs[i]/60+' min'
+const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
+function chooseSeed(i){seed=i;[...box.querySelector('.seeds').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+function farm(msg='Choose a seed, plant it, then water it!'){
+pet.plots??=[];while(pet.plots.length<25)pet.plots.push(null);pet.basket??=Array(5).fill(0)
+modal('<h2>Sunny Farm</h2><div class="farmtools"><button class="rain" onclick="rain()">🌧 Make it rain</button><button class="rain" id="collect" onclick="harvestAll()">Harvest all</button></div><div role="status">'+msg+'</div><div class="seeds">'+crops.map((c,i)=>'<button aria-pressed="'+(seed===i)+'" onclick="chooseSeed('+i+')">'+c+'<br>'+names[i]+'<br>'+duration(i)+'<b>+'+points[i]+' ★</b></button>').join('')+'</div><div class="plots">'+pet.plots.map((v,i)=>'<button onclick="plot('+i+')"></button>').join('')+'</div><small>Harvest for 2–6 ★. Feed your pal for extra stars!</small><div class="seeds">'+crops.map((c,i)=>'<button '+(!pet.basket[i]?'disabled':'')+' onclick="snack('+i+')">'+c+'<br>× '+pet.basket[i]+'<b>+'+points[i]+' ★</b></button>').join('')+'</div>')
+box.classList.add('garden')
+tick()
+}
+function plantArt(stage,i){
+let scale=[0,.42,.7,.95,1][stage]
+return '<svg class="plant" viewBox="0 0 100 64" aria-hidden="true"><ellipse cx="50" cy="54" rx="38" ry="8" fill="#a75d37"/><ellipse cx="50" cy="51" rx="30" ry="6" fill="#cb8049"/>'+
+(stage===0?'<ellipse cx="50" cy="49" rx="8" ry="5" fill="#ffe195" stroke="#723d27" stroke-width="2"/>':
+'<g class="sway"><g transform="translate(50 53) scale('+scale+')" stroke="#23633a" stroke-width="2.5" stroke-linejoin="round"><path d="M0 0Q-3 -23 2 -35" fill="none" stroke-width="4"/><path d="M0 -16Q-26 -10 -31 -36Q-5 -36 0 -16" fill="#72c54a"/><path d="M0 -25Q3 -47 29 -43Q24 -20 0 -25" fill="#a9e45e"/>'+(stage>=2?'<path d="M0 -7Q8 -24 30 -17Q21 0 0 -7" fill="#59bf70"/>':'')+'</g></g>')+
+(stage>=3?'<text x="50" y="'+(stage===4?50:30)+'" text-anchor="middle" font-size="'+(stage===4?44:22)+'">'+crops[i]+'</text>':'')+'</svg>'
+}
+function tick(){
+if(box.querySelector('.plots[data-busy]'))return
+let now=Date.now(),ready=pet.plots.filter(v=>v?.end&&v.end<=now).length
+let collect=box.querySelector('#collect')
+collect.disabled=!ready;collect.textContent='🚜 Harvest all ('+ready+')'
+box.querySelectorAll('.plots button').forEach((b,i)=>{
+let v=pet.plots[i],left=v?Math.max(0,v.end-now):0
+let ratio=v?.end?Math.max(0,1-left/(v.duration||[6,12,20,35,60][v.i]*1000)):0
+let stage=!v?-2:!v.end?-1:Math.floor(ratio*4)
+if(b.dataset.stage!=stage){
+b.dataset.stage=stage
+b.classList.toggle('ready',stage===4)
+b.innerHTML=stage<0?'<span class="tool">'+(v?'💧':'＋')+'</span>'+(v?'Water '+crops[v.i]:'Plant'):plantArt(stage,v.i)+(stage===4?'Harvest':'<span class="phase">'+['Seed','Sprout','Leaves','Growing'][stage]+'</span><span class="time"></span><span class="track"><i></i></span>')
+}
+if(stage>=0&&stage<4){
+let t=crops[v.i]+' '+clock(Math.ceil(left/1000)),el=b.querySelector('.time')
+if(el.textContent!==t)el.textContent=t
+b.querySelector('i').style.width=100*ratio+'%'
+}
+b.setAttribute('aria-label','Plot '+(i+1)+' '+(v?names[v.i]+' ':'')+b.innerText)
+})}
+setInterval(()=>{if(box.open&&box.querySelector('.plots'))tick()},400)
+function plot(j){
+if(box.querySelectorAll('.plots button')[j].querySelector('.actor'))return
+let v=pet.plots[j],msg,action=!v?'sow':!v.end?'water':'pick',crop=v?.i??seed
+if(!v){pet.plots[j]={i:seed,end:0};msg='Now tap the water drop!'}
+else if(!v.end){v.duration=secs[v.i]*1000;v.end=Date.now()+v.duration;msg='Growing! You can go play.'}
+else if(v.end>Date.now()){box.querySelector('[role=status]').textContent=names[v.i]+' · Feed for '+points[v.i]+' ★ when ripe!';return}
+else{pet.basket[v.i]++;pet.plots[j]=null;pet.xp+=v.i+2;msg='Picked '+crops[v.i]+'! +'+(v.i+2)+' ★ · Feed for +'+points[v.i]+' ★'}
+let before=pet.stage
+save();home()
+box.querySelector('[role=status]').textContent=before!==pet.stage?'✨ '+age(pet,pet.stage)+'! '+msg:msg
+if(action==='pick'){
+ let snackButton=box.querySelectorAll('.seeds')[1].children[crop]
+ snackButton.disabled=false
+ snackButton.innerHTML=crops[crop]+'<br>× '+pet.basket[crop]+'<b>+'+points[crop]+' ★</b>'
+}
+tick();farmAction(j,action,crop)
+}
+function snack(i){
+clearTimeout(timer)
+if(!pet.basket?.[i])return
+decay();pet.basket[i]--;pet.stats[0]=Math.min(100,pet.stats[0]+40);pet.xp+=points[i];save();box.close();home('Yum! '+crops[i]+' from our farm! +'+points[i]+' ★')
+}
+function match(){
+let cards=['🍓','🍓','🌻','🌻','🦋','🦋','🍉','🍉','🚀','🚀'],first=null,busy=false,count=0
+for(let i=cards.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}
+modal('<h2>Find all 5 pairs!</h2><p>Flip two cards at a time.</p><div class="match">'+cards.map(()=>'<button>?</button>').join('')+'</div>')
+box.querySelectorAll('.match button').forEach((b,i)=>{b.setAttribute('aria-label','Card '+(i+1));b.onclick=()=>{
+if(busy||b.disabled)return
+b.disabled=true;b.textContent=cards[i];b.setAttribute('aria-label',cards[i]);b.style.background='#fff5c5'
+if(!first){first=b;return}
+let other=first;first=null
+if(other.textContent==b.textContent){other.style.background=b.style.background='#acedd4';if(++count==5){box.close();care(1)}}
+else{busy=true;setTimeout(()=>{for(let a of [other,b]){a.textContent='?';a.disabled=false;a.style.background='';a.setAttribute('aria-label','Hidden card')}busy=false},850)}
+}})
+}
+load();adopt();if(memory.size)players()
+setInterval(()=>{if(pet&&!box.open&&Date.now()-pet.time>=3600000)home()},60000)
+</script><!-- Selected localised emoji names adapted from emojibase-data 18.0.0 (Unicode CLDR).
+MIT License
+
+Copyright (c) 2017-2019 Miles Johnson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 2001–2026 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+SPDX-License-Identifier: Unicode-3.0
+
+----------------------------------------------------------------------
+
+Additional Licenses
+
+This section contains software notices and/or additional terms for
+licensed components included within the CLDR repository.
+
+----------------------------------------------------------------------
+
+Unicode Technical Standard #35, Unicode Common Locale Data & Rules (CLDR)
+made available in this repository is protected by copyright, and
+permission must be obtained from Unicode, Inc. prior to any
+reproduction, modification, or other use not permitted by the Unicode
+Terms of Use <https://www.unicode.org/copyright.html>. Specifically, you
+may make copies of this publication and may annotate and translate it
+solely for personal or internal business purposes and not for public
+distribution, provided that any such permitted copies and modifications
+fully reproduce all copyright and other legal notices contained in the
+original. You may not make copies of or modifications to this
+publication for public distribution, or incorporate it in whole or in
+part into any product or publication without the express written
+permission of Unicode. Notwithstanding the foregoing, you may within
+this repository provide comments and propose changes to this standard
+and may make copies/forks solely for such purposes provided that you
+reproduce this copyright notice and these terms of use in any such
+copy/fork.
+
+--></html>
